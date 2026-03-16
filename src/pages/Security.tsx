@@ -1,65 +1,65 @@
 import { motion } from "motion/react";
-import { ShieldCheck, Lock, FileKey, Server } from "lucide-react";
+
+const controls = [
+  {
+    code: "S-01",
+    title: "DPDP Act 2023 Alignment",
+    text: "Consent workflows, principal rights, and storage governance mapped to current Indian privacy requirements.",
+  },
+  {
+    code: "S-02",
+    title: "End-to-End Encryption",
+    text: "Data is encrypted at rest and in transit using modern cryptographic standards with strict key management.",
+  },
+  {
+    code: "S-03",
+    title: "Data Localization",
+    text: "Deployment architecture ensures protected health data remains within approved infrastructure boundaries.",
+  },
+  {
+    code: "S-04",
+    title: "Immutable Audit Trails",
+    text: "Every access and modification is logged with identity and timestamp traces for compliance operations.",
+  },
+];
 
 export default function Security() {
   return (
-    <div className="pt-24 pb-20">
-      <section className="py-20 border-b border-slate-800/70 bg-slate-950/70">
+    <div className="pt-28 pb-20">
+      <section className="py-14">
         <div className="container mx-auto px-6 md:px-12">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="max-w-4xl"
-          >
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/10 border border-teal-400/60 text-teal-200 text-xs font-semibold tracking-wide uppercase mb-6">
-              Trust & Compliance
-            </div>
-            <h1 className="text-4xl md:text-6xl font-semibold text-slate-50 mb-6 tracking-tight">
-              Security is our primary feature.
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="max-w-4xl">
+            <p className="text-xs tracking-[0.16em] uppercase text-teal-700 font-semibold mb-3">Security and Compliance</p>
+            <h1 className="text-4xl md:text-6xl font-semibold text-slate-900 mb-6 tracking-tight">
+              Privacy controls built into core architecture.
             </h1>
-            <p className="text-xl text-slate-300 max-w-2xl leading-relaxed">
-              We deal with the most sensitive data a person has. Our architecture is built on a "Zero Trust" model, ensuring patient privacy is never compromised.
+            <p className="text-xl text-slate-700 max-w-3xl leading-relaxed">
+              NSense is engineered for sensitive clinical data environments with defense-in-depth controls across storage, transport, and access.
             </p>
           </motion.div>
         </div>
       </section>
 
-      <section className="py-24">
+      <section className="py-10">
         <div className="container mx-auto px-6 md:px-12">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            
-            <div className="p-8 border border-slate-800 rounded-2xl bg-slate-950/70 hover:border-teal-400/70 transition-shadow shadow-[0_18px_60px_rgba(15,23,42,0.9)]">
-              <ShieldCheck className="w-10 h-10 text-teal-300 mb-6" />
-              <h3 className="text-xl font-semibold text-slate-50 mb-3">DPDP Act 2023 Compliant</h3>
-              <p className="text-slate-300 text-sm leading-relaxed">
-                Fully aligned with India's Digital Personal Data Protection Act. We implement strict consent management and data principal rights.
-              </p>
-            </div>
-
-            <div className="p-8 border border-slate-800 rounded-2xl bg-slate-950/70 hover:border-teal-400/70 transition-shadow shadow-[0_18px_60px_rgba(15,23,42,0.9)]">
-              <Lock className="w-10 h-10 text-teal-300 mb-6" />
-              <h3 className="text-xl font-semibold text-slate-50 mb-3">End-to-End Encryption</h3>
-              <p className="text-slate-300 text-sm leading-relaxed">
-                Data is encrypted at rest (AES-256) and in transit (TLS 1.3). Even our engineers cannot access patient clinical records.
-              </p>
-            </div>
-
-            <div className="p-8 border border-slate-800 rounded-2xl bg-slate-950/70 hover:border-teal-400/70 transition-shadow shadow-[0_18px_60px_rgba(15,23,42,0.9)]">
-              <Server className="w-10 h-10 text-teal-300 mb-6" />
-              <h3 className="text-xl font-semibold text-slate-50 mb-3">Data Localization</h3>
-              <p className="text-slate-300 text-sm leading-relaxed">
-                All data resides on servers physically located within India. We do not cross-border transfer sensitive health information.
-              </p>
-            </div>
-
-            <div className="p-8 border border-slate-800 rounded-2xl bg-slate-950/70 hover:border-teal-400/70 transition-shadow shadow-[0_18px_60px_rgba(15,23,42,0.9)]">
-              <FileKey className="w-10 h-10 text-teal-300 mb-6" />
-              <h3 className="text-xl font-semibold text-slate-50 mb-3">Audit Trails</h3>
-              <p className="text-slate-300 text-sm leading-relaxed">
-                Every access, view, and edit is logged immutably. Administrators have full visibility into who accessed what data and when.
-              </p>
-            </div>
-
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {controls.map((control, index) => (
+              <motion.div
+                key={control.title}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.08 }}
+                className="p-7 border border-slate-200 rounded-xl bg-white"
+              >
+                <div className="mb-5 flex items-center justify-between">
+                  <span className="text-[11px] font-mono tracking-[0.18em] text-teal-700">{control.code}</span>
+                  <span className="h-px w-14 bg-slate-300" />
+                </div>
+                <h3 className="text-xl font-semibold text-slate-900 mb-3">{control.title}</h3>
+                <p className="text-slate-600 text-sm leading-relaxed">{control.text}</p>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>

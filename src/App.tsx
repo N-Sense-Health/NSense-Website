@@ -14,16 +14,18 @@ import Security from "./pages/Security";
 import Documentation from "./pages/Documentation";
 import About from "./pages/About";
 import Login from "./pages/Login";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
+import TermsOfService from "./pages/TermsOfService";
+import ComplianceCenter from "./pages/ComplianceCenter";
+import Contact from "./pages/Contact";
 
 export default function App() {
   return (
     <AuthProvider>
       <Router>
-        <main className="min-h-screen flex flex-col text-slate-50">
+        <main className="min-h-screen flex flex-col text-slate-900">
           <div className="pointer-events-none fixed inset-0 -z-10">
-            <div className="absolute inset-0 bg-gradient-to-b from-slate-950 via-slate-950/95 to-slate-950" />
-            <div className="absolute inset-x-0 -top-40 h-80 bg-[radial-gradient(circle_at_top,_rgba(45,212,191,0.09),_transparent_60%)]" />
-            <div className="absolute inset-y-0 right-[-10%] w-[40%] bg-[radial-gradient(circle_at_center,_rgba(56,189,248,0.08),_transparent_55%)]" />
+            <div className="absolute inset-0 bg-[linear-gradient(180deg,#f4f8fc_0%,#eef4fb_100%)]" />
           </div>
           <Header />
           <div className="flex-grow">
@@ -35,6 +37,10 @@ export default function App() {
               <Route path="/documentation" element={<Documentation />} />
               <Route path="/about" element={<About />} />
               <Route path="/login" element={<Login />} />
+              <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+              <Route path="/terms-of-service" element={<TermsOfService />} />
+              <Route path="/compliance-center" element={<ComplianceCenter />} />
+              <Route path="/contact" element={<Contact />} />
             </Routes>
           </div>
           <Footer />

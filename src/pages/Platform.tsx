@@ -1,135 +1,111 @@
 import { motion } from "motion/react";
-import { Check, Server, Shield, Zap, Database, Globe } from "lucide-react";
+
+const modules = [
+  {
+    code: "M-01",
+    title: "AI Scribe and Documentation",
+    description: "Speech capture, SOAP formatting, and structured clinical notes built for busy OPD workflows.",
+    points: ["Optimized for Indian accents", "Structured SOAP output", "Clinical coding support", "Low-latency on edge devices"],
+  },
+  {
+    code: "M-02",
+    title: "Prescription Intelligence",
+    description: "Generate safer prescriptions with interaction checks and personalized medication history context.",
+    points: ["Drug interaction alerts", "Formulary-aware suggestions", "Digital refill workflows", "Patient-friendly instructions"],
+  },
+  {
+    code: "M-03",
+    title: "Patient Continuity Layer",
+    description: "Follow-up reminders, care instructions, and consent-aware communication over mobile channels.",
+    points: ["Multilingual instructions", "Adherence reminders", "Consent revocation controls", "Timeline-based records"],
+  },
+];
 
 export default function Platform() {
   return (
-    <div className="pt-24 pb-20">
-      {/* Header */}
-      <section className="py-20 border-b border-slate-800/70 bg-slate-950/60">
+    <div className="pt-28 pb-20">
+      <section className="py-14">
         <div className="container mx-auto px-6 md:px-12">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="max-w-4xl"
-          >
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/10 border border-teal-400/60 text-teal-200 text-xs font-semibold tracking-wide uppercase mb-6">
-              Platform Overview
-            </div>
-            <h1 className="text-4xl md:text-6xl font-semibold text-slate-50 mb-6 tracking-tight">
-              A Unified Clinical Operating System.
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="max-w-4xl">
+            <p className="text-xs tracking-[0.16em] uppercase text-teal-700 font-semibold mb-3">Platform Overview</p>
+            <h1 className="text-4xl md:text-6xl font-semibold text-slate-900 mb-6 tracking-tight">
+              Clinical infrastructure designed for real hospitals.
             </h1>
-            <p className="text-xl text-slate-300 max-w-2xl leading-relaxed">
-              NSense isn't just a scribe. It's a complete infrastructure layer for Indian healthcare, designed to handle the complexity of high-volume clinics and resource-constrained hospitals.
+            <p className="text-xl text-slate-700 max-w-3xl leading-relaxed">
+              NSense combines documentation, prescription intelligence, patient communication, and operational controls in a single medtech platform.
             </p>
           </motion.div>
         </div>
       </section>
 
-      {/* Core Modules */}
-      <section className="py-24">
+      <section className="py-10">
         <div className="container mx-auto px-6 md:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-            
-            {/* Module 1 */}
-            <div className="lg:col-span-3 mb-12">
-              <h2 className="text-3xl font-semibold text-slate-50 mb-12 border-b border-slate-800/70 pb-4">Core Modules</h2>
-            </div>
-
-            <div className="p-8 border border-slate-800 rounded-2xl bg-slate-950/70 hover:border-teal-400/70 transition-colors group shadow-[0_18px_60px_rgba(15,23,42,0.9)]">
-              <div className="w-12 h-12 bg-teal-500/15 rounded flex items-center justify-center mb-6 group-hover:bg-teal-400/25 transition-colors">
-                <Zap className="w-6 h-6 text-teal-300" />
-              </div>
-              <h3 className="text-2xl font-semibold text-slate-50 mb-4">AI Scribe & Documentation</h3>
-              <p className="text-slate-300 mb-6 leading-relaxed">
-                Our proprietary speech-to-text engine is fine-tuned on Indian accents and medical terminology. It works offline, ensuring zero latency and 100% privacy.
-              </p>
-              <ul className="space-y-3">
-                {["98% Accuracy on Medical Terms", "Handles Hinglish & Regional Languages", "Automated SOAP Note Generation", "ICD-10 Coding Support"].map((item, i) => (
-                  <li key={i} className="flex items-start gap-3 text-sm text-slate-200">
-                    <Check className="w-4 h-4 text-teal-300 mt-0.5" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="p-8 border border-slate-800 rounded-2xl bg-slate-950/70 hover:border-sky-400/70 transition-colors group shadow-[0_18px_60px_rgba(15,23,42,0.9)]">
-              <div className="w-12 h-12 bg-sky-500/15 rounded flex items-center justify-center mb-6 group-hover:bg-sky-400/25 transition-colors">
-                <Database className="w-6 h-6 text-sky-300" />
-              </div>
-              <h3 className="text-2xl font-semibold text-slate-50 mb-4">Digital Prescription Pad</h3>
-              <p className="text-slate-300 mb-6 leading-relaxed">
-                Smart, error-free prescriptions generated in seconds. The system learns from your prescribing habits and warns about drug interactions in real-time.
-              </p>
-              <ul className="space-y-3">
-                {["Brand & Generic Database", "Drug-Drug Interaction Alerts", "One-Click Refills", "WhatsApp/SMS Delivery"].map((item, i) => (
-                  <li key={i} className="flex items-start gap-3 text-sm text-slate-200">
-                    <Check className="w-4 h-4 text-sky-300 mt-0.5" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="p-8 border border-slate-800 rounded-2xl bg-slate-950/70 hover:border-rose-400/70 transition-colors group shadow-[0_18px_60px_rgba(15,23,42,0.9)]">
-              <div className="w-12 h-12 bg-rose-500/15 rounded flex items-center justify-center mb-6 group-hover:bg-rose-400/25 transition-colors">
-                <Globe className="w-6 h-6 text-rose-300" />
-              </div>
-              <h3 className="text-2xl font-semibold text-slate-50 mb-4">Patient Engagement</h3>
-              <p className="text-slate-300 mb-6 leading-relaxed">
-                Close the loop with automated follow-ups and adherence tracking. Patients receive care instructions in their native language via WhatsApp or our lightweight app.
-              </p>
-              <ul className="space-y-3">
-                {["Automated Follow-up Reminders", "Multilingual Care Instructions", "Vitals Monitoring Integration", "Telemedicine Ready"].map((item, i) => (
-                  <li key={i} className="flex items-start gap-3 text-sm text-slate-200">
-                    <Check className="w-4 h-4 text-rose-300 mt-0.5" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            {modules.map((module, index) => (
+              <motion.div
+                key={module.title}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.08 }}
+                className="p-7 border border-slate-200 rounded-xl bg-white"
+              >
+                <div className="mb-5 flex items-center justify-between">
+                  <span className="text-[11px] font-mono tracking-[0.18em] text-teal-700">{module.code}</span>
+                  <span className="h-px w-14 bg-slate-300" />
+                </div>
+                <h3 className="text-xl font-semibold text-slate-900 mb-3">{module.title}</h3>
+                <p className="text-slate-600 mb-5 text-sm leading-relaxed">{module.description}</p>
+                <ul className="space-y-2.5">
+                  {module.points.map((item) => (
+                    <li key={item} className="flex items-start gap-2 text-sm text-slate-700">
+                      <span className="mt-[7px] w-1.5 h-1.5 rounded-full bg-teal-700" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Enterprise Features */}
-      <section className="py-24 border-y border-slate-800/70">
+      <section className="py-12">
         <div className="container mx-auto px-6 md:px-12">
-          <div className="flex flex-col md:flex-row gap-16">
-            <div className="md:w-1/3">
-              <h2 className="text-3xl font-semibold text-slate-50 mb-6">Enterprise-Grade Infrastructure</h2>
-              <p className="text-slate-300 leading-relaxed">
-                Built for scale. Whether you run a single clinic or a chain of 50 hospitals, NSense adapts to your workflow without compromising on security or speed.
+          <div className="rounded-xl border border-slate-200 bg-white p-8 md:p-10 grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div>
+              <h2 className="text-3xl font-semibold text-slate-900 mb-4">Enterprise readiness, without complexity.</h2>
+              <p className="text-slate-600 leading-relaxed">
+                Deploy in a single clinic or scale across multi-site networks with governance, security, and interoperability built in.
               </p>
             </div>
-            <div className="md:w-2/3 grid grid-cols-1 sm:grid-cols-2 gap-8">
-              <div className="flex gap-4">
-                <Server className="w-6 h-6 text-slate-400 shrink-0" />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div className="flex gap-3">
+                <span className="mt-1 h-2 w-2 rounded-full bg-slate-400" />
                 <div>
-                  <h4 className="font-semibold text-slate-50 mb-2">Hybrid Cloud/Edge</h4>
-                  <p className="text-sm text-slate-300">Seamless synchronization between local edge devices and the cloud. Works even when the internet is down.</p>
+                  <p className="font-semibold text-slate-900">Hybrid Cloud and Edge</p>
+                  <p className="text-sm text-slate-600">Keeps care workflows active during connectivity drops.</p>
                 </div>
               </div>
-              <div className="flex gap-4">
-                <Shield className="w-6 h-6 text-slate-400 shrink-0" />
+              <div className="flex gap-3">
+                <span className="mt-1 h-2 w-2 rounded-full bg-slate-400" />
                 <div>
-                  <h4 className="font-semibold text-slate-50 mb-2">Role-Based Access</h4>
-                  <p className="text-sm text-slate-300">Granular permission controls for doctors, nurses, and administrators.</p>
+                  <p className="font-semibold text-slate-900">Role-Based Access</p>
+                  <p className="text-sm text-slate-600">Fine-grained controls for doctors, nurses, and admins.</p>
                 </div>
               </div>
-              <div className="flex gap-4">
-                <Database className="w-6 h-6 text-slate-400 shrink-0" />
+              <div className="flex gap-3">
+                <span className="mt-1 h-2 w-2 rounded-full bg-slate-400" />
                 <div>
-                  <h4 className="font-semibold text-slate-50 mb-2">Data Sovereignty</h4>
-                  <p className="text-sm text-slate-300">All data is stored locally within India, fully compliant with the DPDP Act 2023.</p>
+                  <p className="font-semibold text-slate-900">Data Sovereignty</p>
+                  <p className="text-sm text-slate-600">India-resident infrastructure with auditable data paths.</p>
                 </div>
               </div>
-              <div className="flex gap-4">
-                <Zap className="w-6 h-6 text-slate-400 shrink-0" />
+              <div className="flex gap-3">
+                <span className="mt-1 h-2 w-2 rounded-full bg-slate-400" />
                 <div>
-                  <h4 className="font-semibold text-slate-50 mb-2">API First</h4>
-                  <p className="text-sm text-slate-300">Easy integration with existing HMIS/EMR systems via our RESTful API.</p>
+                  <p className="font-semibold text-slate-900">API-First Integration</p>
+                  <p className="text-sm text-slate-600">Integrates with existing HMIS and EMR systems.</p>
                 </div>
               </div>
             </div>

@@ -1,85 +1,112 @@
 import { motion } from "motion/react";
-import { Cpu, Network, Lock, Wifi, Zap } from "lucide-react";
 
 export default function Technology() {
   return (
-    <div className="pt-24 pb-20">
-      <section className="py-20 border-b border-slate-800/70 bg-slate-950/80 text-white">
+    <div className="pt-28 pb-20">
+      <section className="py-14">
         <div className="container mx-auto px-6 md:px-12">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="max-w-4xl"
-          >
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-teal-900/50 border border-teal-800 text-teal-400 text-xs font-semibold tracking-wide uppercase mb-6">
-              Engineering
-            </div>
-            <h1 className="text-4xl md:text-6xl font-semibold mb-6 tracking-tight">
-              Edge-First AI Architecture.
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="max-w-4xl">
+            <p className="text-xs tracking-[0.16em] uppercase text-teal-700 font-semibold mb-3">Engineering</p>
+            <h1 className="text-4xl md:text-6xl font-semibold text-slate-900 mb-6 tracking-tight">
+              Edge-first architecture for clinical continuity.
             </h1>
-            <p className="text-xl text-slate-400 max-w-2xl leading-relaxed">
-              We don't just wrap GPT-4. We build specialized, small language models (SLMs) optimized to run on commodity hardware at the edge.
+            <p className="text-xl text-slate-700 max-w-3xl leading-relaxed">
+              Critical workflows run locally for resilience, then pass through a hardened Rust control plane and inference grid for scalable hospital operations.
             </p>
           </motion.div>
         </div>
       </section>
 
-      <section className="py-24">
+      <section className="py-10">
         <div className="container mx-auto px-6 md:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            <div>
-              <h2 className="text-3xl font-semibold text-slate-50 mb-6">The "Edge-Sync" Protocol</h2>
-              <p className="text-slate-300 text-lg leading-relaxed mb-8">
-                Indian internet is unreliable. Cloud-only AI fails in critical moments. NSense uses a proprietary "Edge-Sync" protocol that processes all critical clinical data locally on the device.
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 md:p-8">
+            <p className="text-[11px] font-mono tracking-[0.16em] text-teal-700 mb-4">REFERENCE STACK FLOW</p>
+            <div className="grid grid-cols-1 xl:grid-cols-4 gap-4 items-stretch">
+              <div className="rounded-xl border border-slate-200 bg-slate-50 p-5">
+                <p className="text-xs font-mono text-slate-500 mb-3">EDGE DEVICE</p>
+                <h3 className="text-lg font-semibold text-slate-900 mb-3">.NET MAUI Client</h3>
+                <p className="text-sm text-slate-600">Tablet/handheld interface with local capture of visit events and user-authenticated sessions.</p>
+              </div>
+
+              <div className="rounded-xl border border-emerald-200 bg-emerald-50/40 p-5">
+                <p className="text-xs font-mono text-emerald-700 mb-3">INGRESS GATEWAY</p>
+                <h3 className="text-lg font-semibold text-slate-900 mb-3">Pingora (Rust)</h3>
+                <ul className="text-sm text-slate-700 space-y-2">
+                  <li>Terminates incoming connections and enforces mTLS</li>
+                  <li>Rejects invalid certificates at TCP boundary</li>
+                  <li>Routes authenticated Protobuf payloads to control plane</li>
+                </ul>
+              </div>
+
+              <div className="rounded-xl border border-slate-200 bg-slate-50 p-5">
+                <p className="text-xs font-mono text-slate-500 mb-3">CONTROL PLANE</p>
+                <h3 className="text-lg font-semibold text-slate-900 mb-2">Rust Backend</h3>
+                <p className="text-sm text-slate-600 mb-3">Tokio (async), Tonic (gRPC), SQLx (compile-time checked DB driver).</p>
+                <ol className="text-sm text-slate-700 space-y-1">
+                  <li>1. Receives Protobuf request</li>
+                  <li>2. Authenticates against patient consent profile</li>
+                  <li>3. Fetches context from Postgres and Qdrant</li>
+                  <li>4. Pushes task to inference queue</li>
+                </ol>
+              </div>
+
+              <div className="rounded-xl border border-sky-200 bg-sky-50/40 p-5">
+                <p className="text-xs font-mono text-sky-700 mb-3">INFERENCE GRID</p>
+                <h3 className="text-lg font-semibold text-slate-900 mb-2">C++ Runtime + Lightweight Kubernetes</h3>
+                <p className="text-sm text-slate-700">Worker replicas run `llama.cpp` models (e.g., Phi-3/Qwen). Orchestrator scales replicas based on queue depth and available memory.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-6">
+        <div className="container mx-auto px-6 md:px-12">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            <div className="rounded-xl border border-slate-200 bg-white p-6 lg:col-span-2">
+              <h2 className="text-2xl font-semibold text-slate-900 mb-4">Operational behavior at hospital scale</h2>
+              <p className="text-slate-700 leading-relaxed mb-4">
+                During shift changes, large bursts from edge kits are absorbed by queue-based orchestration. The control plane dynamically spins inference replicas and downscales after load normalizes.
               </p>
-              
-              <div className="space-y-6">
-                <div className="flex gap-4">
-                  <div className="w-10 h-10 rounded bg-teal-500/15 flex items-center justify-center shrink-0">
-                    <Wifi className="w-5 h-5 text-teal-300" />
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-slate-50">Zero-Latency Local Inference</h4>
-                    <p className="text-sm text-slate-300 mt-1">Speech-to-text and summarization happen on the device (iPad/Laptop/Pi). No round-trip to the cloud means instant feedback.</p>
-                  </div>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div className="rounded-md border border-slate-200 bg-slate-50 p-3">
+                  <p className="text-[11px] font-mono tracking-[0.12em] text-slate-500 mb-1">SCALE EVENT</p>
+                  <p className="text-lg font-semibold text-slate-900">30+ concurrent nurses</p>
                 </div>
-                <div className="flex gap-4">
-                  <div className="w-10 h-10 rounded bg-teal-500/15 flex items-center justify-center shrink-0">
-                    <Network className="w-5 h-5 text-teal-300" />
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-slate-50">Asynchronous Sync</h4>
-                    <p className="text-sm text-slate-300 mt-1">Data is encrypted and queued. When connectivity is restored, the system intelligently syncs with the central cloud, resolving conflicts automatically.</p>
-                  </div>
+                <div className="rounded-md border border-slate-200 bg-slate-50 p-3">
+                  <p className="text-[11px] font-mono tracking-[0.12em] text-slate-500 mb-1">AUTO SCALE</p>
+                  <p className="text-lg font-semibold text-slate-900">3 to 5 worker replicas</p>
+                </div>
+                <div className="rounded-md border border-slate-200 bg-slate-50 p-3">
+                  <p className="text-[11px] font-mono tracking-[0.12em] text-slate-500 mb-1">PERSISTENCE</p>
+                  <p className="text-lg font-semibold text-slate-900">Postgres + Qdrant</p>
                 </div>
               </div>
             </div>
 
-            <div className="bg-slate-950/70 border border-slate-800 rounded-2xl p-8 relative overflow-hidden shadow-[0_20px_60px_rgba(15,23,42,0.9)]">
-              <div className="absolute inset-0 bg-grid-pattern opacity-40 pointer-events-none" />
-              <div className="relative z-10 space-y-4">
-                <div className="p-4 bg-slate-950/80 border border-slate-800 rounded flex items-center justify-between">
+            <div className="rounded-xl border border-slate-200 bg-white p-6">
+              <p className="text-sm text-slate-500 mb-4">Pipeline Health</p>
+              <div className="space-y-4">
+                <div className="p-4 bg-slate-50 border border-slate-200 rounded-md flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <Cpu className="w-5 h-5 text-slate-300" />
-                    <span className="font-mono text-sm font-medium text-slate-100">Local Inference</span>
+                    <span className="w-6 text-xs font-mono text-slate-500">A1</span>
+                    <span className="font-mono text-sm font-medium text-slate-800">Local Inference Runtime</span>
                   </div>
-                  <span className="text-xs font-mono text-teal-200 bg-teal-500/20 px-2 py-1 rounded">12ms</span>
+                  <span className="text-xs font-mono text-slate-700 bg-white px-2 py-1 rounded border border-slate-200">12ms</span>
                 </div>
-                <div className="h-8 border-l-2 border-dashed border-slate-700 ml-6" />
-                <div className="p-4 bg-slate-950/80 border border-slate-800 rounded flex items-center justify-between">
+                <div className="p-4 bg-slate-50 border border-slate-200 rounded-md flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <Lock className="w-5 h-5 text-slate-300" />
-                    <span className="font-mono text-sm font-medium text-slate-100">Local Encryption (AES-256)</span>
+                    <span className="w-6 text-xs font-mono text-slate-500">A2</span>
+                    <span className="font-mono text-sm font-medium text-slate-800">AES-256 Encryption Service</span>
                   </div>
-                  <span className="text-xs font-mono text-teal-200 bg-teal-500/20 px-2 py-1 rounded">SECURE</span>
+                  <span className="text-xs font-mono text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-1 rounded">SECURE</span>
                 </div>
-                <div className="h-8 border-l-2 border-dashed border-slate-700 ml-6" />
-                <div className="p-4 bg-slate-900 border border-slate-800 rounded flex items-center justify-between opacity-85">
+                <div className="p-4 bg-slate-50 border border-slate-200 rounded-md flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <Zap className="w-5 h-5 text-slate-400" />
-                    <span className="font-mono text-sm font-medium text-slate-300">Cloud Sync Queue</span>
+                    <span className="w-6 text-xs font-mono text-slate-500">A3</span>
+                    <span className="font-mono text-sm font-medium text-slate-800">Cloud Replication Queue</span>
                   </div>
-                  <span className="text-xs font-mono text-slate-200 bg-slate-700 px-2 py-1 rounded">PENDING</span>
+                  <span className="text-xs font-mono text-amber-700 bg-amber-50 border border-amber-200 px-2 py-1 rounded">BUFFERING</span>
                 </div>
               </div>
             </div>

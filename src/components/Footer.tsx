@@ -1,28 +1,40 @@
-import { Github, Twitter, Linkedin } from "lucide-react";
+import { Link } from "react-router-dom";
 
 export default function Footer() {
   return (
-    <footer className="bg-transparent border-t border-slate-800/70 py-12 mt-8">
+    <footer className="mt-16 border-t border-slate-200 bg-white/70">
       <div className="container mx-auto px-6 md:px-12">
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-8 mb-12">
+        <div className="py-12 grid grid-cols-1 md:grid-cols-3 gap-10">
           <div>
-            <h2 className="text-xl font-bold text-slate-50 mb-2">NSense</h2>
-            <p className="text-slate-400 text-sm max-w-sm">
-              Bridging clinical efficiency with emotional intelligence.
+            <h2 className="text-xl font-bold text-slate-900 mb-3">NSense</h2>
+            <p className="text-slate-600 text-sm max-w-sm leading-relaxed">
+              Clinical operations infrastructure for high-volume care environments,
+              designed around privacy, reliability, and doctor workflow.
             </p>
           </div>
-          
-          <div className="flex gap-6 text-sm font-medium text-slate-400">
-            <a href="#" className="hover:text-teal-300 transition-colors">Privacy</a>
-            <a href="#" className="hover:text-teal-300 transition-colors">Terms</a>
-            <a href="#" className="hover:text-teal-300 transition-colors">Security</a>
-            <a href="#" className="hover:text-teal-300 transition-colors">Contact</a>
+
+          <div className="text-sm">
+            <p className="text-slate-900 font-semibold mb-3">Company</p>
+            <div className="space-y-2 text-slate-600">
+              <Link to="/about" className="block hover:text-teal-700 transition-colors">About</Link>
+              <Link to="/security" className="block hover:text-teal-700 transition-colors">Security</Link>
+              <Link to="/contact" className="block hover:text-teal-700 transition-colors">Contact</Link>
+            </div>
+          </div>
+
+          <div className="text-sm">
+            <p className="text-slate-900 font-semibold mb-3">Legal</p>
+            <div className="space-y-2 text-slate-600">
+              <Link to="/privacy-policy" className="block hover:text-teal-700 transition-colors">Privacy Policy</Link>
+              <Link to="/terms-of-service" className="block hover:text-teal-700 transition-colors">Terms of Service</Link>
+              <Link to="/compliance-center" className="block hover:text-teal-700 transition-colors">Compliance Center</Link>
+            </div>
           </div>
         </div>
 
-        <div className="pt-8 border-t border-slate-800/70 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-500 font-mono">
+        <div className="py-6 border-t border-slate-200 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-500">
           <div>© 2026 NSense Health Technologies Pvt Ltd.</div>
-          <div className="flex gap-6 text-slate-400">
+          <div className="flex gap-6 text-slate-600 font-mono">
             <span>ISO 27001</span>
             <span>GDPR Ready</span>
             <span>DPDP Compliant</span>

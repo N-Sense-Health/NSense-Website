@@ -1,53 +1,60 @@
 import { motion } from "motion/react";
-import { Users, Target, HeartHandshake } from "lucide-react";
+
+const pillars = [
+  {
+    code: "P-01",
+    title: "Clinician-Centered Design",
+    text: "We prioritize practical workflow gains for doctors and nurses before layering additional complexity.",
+  },
+  {
+    code: "P-02",
+    title: "Applied Clinical AI",
+    text: "Our models are tuned for local medical language patterns and high-throughput care environments.",
+  },
+  {
+    code: "P-03",
+    title: "Human Care Outcomes",
+    text: "Technology should reduce administrative overhead so teams can spend more time with patients.",
+  },
+];
 
 export default function About() {
   return (
-    <div className="pt-24 pb-20">
-      <section className="py-20 border-b border-slate-800/70 bg-slate-950/70">
+    <div className="pt-28 pb-20">
+      <section className="py-14">
         <div className="container mx-auto px-6 md:px-12">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="max-w-4xl"
-          >
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/10 border border-teal-400/60 text-teal-200 text-xs font-semibold tracking-wide uppercase mb-6">
-              Our Mission
-            </div>
-            <h1 className="text-4xl md:text-6xl font-semibold text-slate-50 mb-6 tracking-tight">
-              Building the future of Indian Healthcare.
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="max-w-4xl">
+            <p className="text-xs tracking-[0.16em] uppercase text-teal-700 font-semibold mb-3">About NSense</p>
+            <h1 className="text-4xl md:text-6xl font-semibold text-slate-900 mb-6 tracking-tight">
+              A medtech company focused on clinical execution.
             </h1>
-            <p className="text-xl text-slate-300 max-w-2xl leading-relaxed">
-              We are a team of doctors, engineers, and designers committed to solving the unique challenges of the Indian medical ecosystem through technology.
+            <p className="text-xl text-slate-700 max-w-3xl leading-relaxed">
+              We are a cross-functional team of clinicians, engineers, and operators building digital infrastructure for Indian healthcare systems.
             </p>
           </motion.div>
         </div>
       </section>
 
-      <section className="py-24">
+      <section className="py-10">
         <div className="container mx-auto px-6 md:px-12">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
-            <div className="text-center p-8 border border-slate-800 rounded-2xl hover:border-teal-400/70 transition-colors bg-slate-950/70">
-              <div className="w-16 h-16 bg-teal-500/15 rounded-full flex items-center justify-center mx-auto mb-6">
-                <Users className="w-8 h-8 text-teal-300" />
-              </div>
-              <h3 className="text-xl font-semibold text-slate-50 mb-3">Doctor-Centric</h3>
-              <p className="text-slate-300">We build tools that save time, not add clicks. Our design philosophy puts the clinician's workflow first.</p>
-            </div>
-            <div className="text-center p-8 border border-slate-800 rounded-2xl hover:border-sky-400/70 transition-colors bg-slate-950/70">
-              <div className="w-16 h-16 bg-sky-500/15 rounded-full flex items-center justify-center mx-auto mb-6">
-                <Target className="w-8 h-8 text-sky-300" />
-              </div>
-              <h3 className="text-xl font-semibold text-slate-50 mb-3">Precision Engineering</h3>
-              <p className="text-slate-300">Our AI models are fine-tuned on Indian medical data, ensuring high accuracy even with accents and mixed languages.</p>
-            </div>
-            <div className="text-center p-8 border border-slate-800 rounded-2xl hover:border-rose-400/70 transition-colors bg-slate-950/70">
-              <div className="w-16 h-16 bg-rose-500/15 rounded-full flex items-center justify-center mx-auto mb-6">
-                <HeartHandshake className="w-8 h-8 text-rose-300" />
-              </div>
-              <h3 className="text-xl font-semibold text-slate-50 mb-3">Empathy Driven</h3>
-              <p className="text-slate-300">Technology should enhance the human connection, not replace it. We aim to bring empathy back to medicine.</p>
-            </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {pillars.map((pillar, index) => (
+              <motion.div
+                key={pillar.title}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.08 }}
+                className="p-7 border border-slate-200 rounded-xl bg-white"
+              >
+                <div className="mb-5 flex items-center justify-between">
+                  <span className="text-[11px] font-mono tracking-[0.18em] text-teal-700">{pillar.code}</span>
+                  <span className="h-px w-14 bg-slate-300" />
+                </div>
+                <h3 className="text-xl font-semibold text-slate-900 mb-3">{pillar.title}</h3>
+                <p className="text-slate-600 text-sm leading-relaxed">{pillar.text}</p>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>

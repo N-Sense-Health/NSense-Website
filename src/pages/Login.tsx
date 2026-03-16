@@ -22,59 +22,55 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-6">
-      <motion.div 
+    <div className="min-h-screen flex items-center justify-center px-6 py-28">
+      <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="w-full max-w-md bg-slate-950/80 p-8 rounded-2xl border border-slate-800 shadow-[0_24px_80px_rgba(15,23,42,0.95)] backdrop-blur-xl"
+        className="w-full max-w-md bg-white p-8 rounded-xl border border-slate-200 shadow-sm"
       >
         <div className="text-center mb-8">
-          <div className="w-10 h-10 bg-teal-500 rounded mx-auto flex items-center justify-center mb-4 shadow-[0_0_30px_rgba(45,212,191,0.7)]">
+          <div className="w-10 h-10 bg-teal-700 rounded-md mx-auto flex items-center justify-center mb-4">
             <span className="font-sans font-bold text-white text-xl tracking-tighter">N</span>
           </div>
-          <h2 className="text-2xl font-semibold text-slate-50">Welcome back</h2>
-          <p className="text-slate-400 text-sm mt-2">Sign in to your NSense workspace</p>
+          <h2 className="text-2xl font-semibold text-slate-900">Welcome back</h2>
+          <p className="text-slate-600 text-sm mt-2">Sign in to your NSense workspace</p>
         </div>
 
-        {error && (
-          <div className="mb-4 p-3 bg-red-500/10 border border-red-500/40 text-red-300 text-sm rounded">
-            {error}
-          </div>
-        )}
+        {error && <div className="mb-4 p-3 bg-red-50 border border-red-200 text-red-700 text-sm rounded-md">{error}</div>}
 
         <form onSubmit={handleLogin} className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-slate-200 mb-1">Email</label>
+            <label className="block text-sm font-medium text-slate-700 mb-1">Email</label>
             <input
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full px-3 py-2 border border-slate-700 rounded bg-slate-900 text-slate-50 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent"
+              className="w-full px-3 py-2 border border-slate-300 rounded-md bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-700/30 focus:border-teal-700"
               placeholder="doctor@clinic.com"
               required
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-slate-200 mb-1">Password</label>
+            <label className="block text-sm font-medium text-slate-700 mb-1">Password</label>
             <input
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full px-3 py-2 border border-slate-700 rounded bg-slate-900 text-slate-50 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent"
+              className="w-full px-3 py-2 border border-slate-300 rounded-md bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-700/30 focus:border-teal-700"
               placeholder="••••••••"
               required
             />
           </div>
-          <button
-            type="submit"
-            className="w-full py-2.5 bg-teal-500 text-slate-950 font-medium rounded hover:bg-teal-400 transition-colors shadow-[0_18px_60px_rgba(45,212,191,0.8)]"
-          >
+          <button type="submit" className="w-full py-2.5 bg-teal-700 text-white font-medium rounded-md hover:bg-teal-800 transition-colors">
             Sign In
           </button>
         </form>
 
-        <div className="mt-6 text-center text-sm text-slate-400">
-          Don't have an account? <a href="/signup" className="text-teal-300 font-medium hover:underline">Request Access</a>
+        <div className="mt-6 text-center text-sm text-slate-600">
+          Don't have an account?{" "}
+          <a href="/signup" className="text-teal-700 font-medium hover:underline">
+            Request Access
+          </a>
         </div>
       </motion.div>
     </div>
