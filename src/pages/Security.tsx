@@ -1,4 +1,5 @@
 import { motion } from "motion/react";
+import securityTrustImage from "../../images/julia-taubitz-vN5s_G5SPkY-unsplash.jpg";
 
 const controls = [
   {
@@ -42,6 +43,23 @@ export default function Security() {
 
       <section className="py-10">
         <div className="container mx-auto px-6 md:px-12">
+          <div className="grid grid-cols-1 lg:grid-cols-[1.1fr,0.9fr] gap-6 mb-6">
+            <div className="rounded-xl border border-slate-200 bg-white p-6">
+              <p className="text-[11px] font-mono tracking-[0.16em] text-teal-700 mb-2">TRUST IN PRACTICE</p>
+              <h2 className="text-2xl font-semibold text-slate-900 mb-3">Security controls should protect care, not slow it down.</h2>
+              <p className="text-slate-700 leading-relaxed">
+                From encrypted transport to auditable access events, NSense security workflows are designed to support clinicians and compliance teams simultaneously.
+              </p>
+            </div>
+            <div className="rounded-xl border border-slate-200 overflow-hidden bg-white">
+              <img
+                src={securityTrustImage}
+                alt="Healthcare professional measuring patient blood pressure"
+                className="h-full w-full object-cover min-h-56"
+              />
+            </div>
+          </div>
+
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {controls.map((control, index) => (
               <motion.div

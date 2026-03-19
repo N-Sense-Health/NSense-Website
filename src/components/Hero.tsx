@@ -1,5 +1,6 @@
 import { motion } from "motion/react";
 import { Link } from "react-router-dom";
+import heroClinicalImage from "../../images/ani-kolleshi-7jjnJ-QA9fY-unsplash.jpg";
 
 export default function Hero() {
   return (
@@ -84,29 +85,26 @@ export default function Hero() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.25 }}
-            className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+            className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"
           >
-            <p className="text-xs font-mono uppercase tracking-[0.16em] text-slate-500 mb-5">Clinical Signal Map</p>
-            <div className="relative rounded-xl border border-slate-200 bg-slate-50 p-4 h-52 overflow-hidden">
-              <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(148,163,184,0.2)_1px,transparent_1px),linear-gradient(to_bottom,rgba(148,163,184,0.2)_1px,transparent_1px)] bg-[size:26px_26px]" />
-              <div className="absolute left-4 right-4 top-1/2 -translate-y-1/2 h-[2px] bg-slate-300" />
-              <div className="absolute left-5 right-5 top-[38%] h-[54px]">
-                <svg viewBox="0 0 400 70" className="w-full h-full" preserveAspectRatio="none">
-                  <path d="M0 45 C40 44,40 12,80 12 C120 12,120 56,160 56 C200 56,200 24,240 24 C280 24,280 50,320 50 C360 50,360 22,400 22" fill="none" stroke="#0f766e" strokeWidth="2.5" />
-                </svg>
-              </div>
-              <div className="absolute bottom-4 left-4 right-4 grid grid-cols-2 gap-2">
-                <div className="rounded-md border border-slate-200 bg-white px-3 py-2">
-                  <p className="text-[11px] text-slate-500 uppercase tracking-[0.12em]">Latency</p>
-                  <p className="text-sm font-semibold text-slate-900">&lt; 500ms</p>
+            <div className="relative rounded-xl overflow-hidden border border-slate-200 h-56">
+              <img
+                src={heroClinicalImage}
+                alt="Healthcare professional working with clinical equipment"
+                className="h-full w-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-slate-900/10 to-transparent" />
+              <div className="absolute bottom-3 left-3 right-3 flex items-end justify-between">
+                <div>
+                  <p className="text-[11px] font-mono uppercase tracking-[0.16em] text-slate-200">Clinical Ops</p>
+                  <p className="text-white font-semibold">Human-centered care delivery</p>
                 </div>
-                <div className="rounded-md border border-slate-200 bg-white px-3 py-2">
-                  <p className="text-[11px] text-slate-500 uppercase tracking-[0.12em]">Coverage</p>
-                  <p className="text-sm font-semibold text-slate-900">24/7</p>
-                </div>
+                <span className="rounded-md bg-white/90 px-2 py-1 text-xs font-mono text-slate-700">LIVE</span>
               </div>
             </div>
-            <div className="grid grid-cols-3 gap-2 mt-4">
+
+            <p className="text-xs font-mono uppercase tracking-[0.16em] text-slate-500 mt-4 mb-3">Operational Snapshot</p>
+            <div className="grid grid-cols-3 gap-2">
               <div className="rounded-md bg-slate-900 text-white p-3">
                 <p className="text-[10px] uppercase tracking-[0.12em] text-slate-300">Sites</p>
                 <p className="text-lg font-semibold mt-1">32</p>
