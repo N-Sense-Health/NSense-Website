@@ -35,7 +35,6 @@ export default function Footer() {
         <div className="py-6 border-t border-slate-200 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-500">
           <div>© 2026 NSense Health Technologies Pvt Ltd.</div>
           <div className="flex gap-6 text-slate-600 font-mono">
-            <span>ISO 27001</span>
             <span>GDPR Ready</span>
             <span>DPDP Compliant</span>
           </div>
