@@ -1,20 +1,18 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# NSENSE
 
-# Run and deploy your AI Studio app
+NSENSE is building a doctor–patient consultation workspace for consented audio capture, speaker-labeled transcripts, reviewable clinical drafts, and patient access to doctor-approved prescriptions.
 
-This contains everything you need to run your app locally.
+The public consultation walkthrough runs in the browser with fictional, prewritten data. It simulates recording, drafting, approval, and delivery without microphone access, clinical APIs, or patient storage. Existing account sign-in uses Firebase.
 
-View your app in AI Studio: https://ai.studio/apps/7969bf46-00ff-4874-bad1-0063b9457b10
+Nursing care plan generation and fine-tuning are planned research. The experiment has no clinical validation or deployment.
 
-## Run Locally
+## Local development
 
-**Prerequisites:**  Node.js
+```sh
+npm ci
+npm run dev
+npm run lint
+npm run build
+```
 
-
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+The production build is generated in `dist/`. Configure the existing host to serve `index.html` for application routes such as `/platform` and `/research`.
