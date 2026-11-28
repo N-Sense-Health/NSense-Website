@@ -8,6 +8,7 @@ const transcript = [
 ];
 
 const sampleDraft = "Follow-up visit. Patient wishes to review progress since the previous appointment. Follow-up plan to be confirmed by the doctor.";
+const phases = ["Consent", "Record", "Transcript", "Draft", "Approve", "Delivery"];
 
 export default function ConsultationDemo() {
   const [consent, setConsent] = useState(false);
@@ -19,9 +20,14 @@ export default function ConsultationDemo() {
       <div className="demo-top"><span><Activity size={17} aria-hidden="true" /> Consultation workspace</span><span className="demo-tag">Fictional sample</span></div>
       <div className="demo-body">
         <div className="demo-title"><div><p className="demo-label">Sample patient</p><h2>Alex Morgan</h2></div><span className="demo-status"><Circle size={8} fill="currentColor" aria-hidden="true" /> {["Awaiting consent", "Simulated recording", "Transcript ready", "Doctor review", "Approved", "Delivered"][step]}</span></div>
-        <div className="demo-content">
+        <ol className="demo-progress" aria-label="Consultation progress">
+          {phases.map((phase, index) => (
+            <li key={phase} aria-current={step === index ? "step" : undefined} data-complete={step > index}>{phase}</li>
+          ))}
+        </ol>
+        <div className="demo-content stage-enter" key={step}>
           {step < 2 && <>
-            <div className="waveform" aria-hidden="true">
+            <div className={step === 1 ? "waveform is-recording" : "waveform"} aria-hidden="true">
               {Array.from({ length: 32 }, (_, i) => <i key={i} style={{ height: `${9 + Math.round(Math.abs(Math.sin(i * 1.51) * Math.cos(i * .19)) * 35)}px` }} />)}
             </div>
             {step === 0 ? <label className="consent"><input type="checkbox" checked={consent} onChange={e => setConsent(e.target.checked)} /> Confirm consent for this sample visit</label> : <p className="sample-note">The sample is simulating a recording. Your microphone stays off.</p>}

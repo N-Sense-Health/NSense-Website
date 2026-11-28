@@ -24,6 +24,7 @@ function Site() {
       <a className="skip-link" href="#content">Skip to content</a>
       <Header />
       <main id="content" tabIndex={-1}>
+        <div className="page-enter" key={pathname}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/platform" element={<Platform />} />
@@ -40,6 +41,7 @@ function Site() {
           <Route path="/signup" element={<Contact />} />
           <Route path="*" element={<div className="wrap info-page"><h1>Page unavailable.</h1><Link className="button button-dark" to="/">Back to NSENSE</Link></div>} />
         </Routes>
+        </div>
       </main>
       <Footer />
     </>
