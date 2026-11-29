@@ -9,6 +9,7 @@ const pages = {
       ["Before recording", "Confirm consent for the consultation before capture starts. If the patient declines, continue the visit without recording."],
       ["During clinical review", "The V1 design keeps audio, transcripts, and AI drafts within authorized clinical workflows. The doctor reviews the draft before approving a prescription."],
       ["After approval", "The patient account receives the approved prescription. Raw audio, transcripts, and working drafts stay on the clinical side."],
+      ["WhatsApp reminders", "Patients will be able to opt in to planned WhatsApp reminders for medicines and follow-up visits, based on the doctor-approved plan."],
     ],
   },
   technology: {
@@ -19,6 +20,7 @@ const pages = {
       ["Capture and transcription", "A recording client captures audio after consent. Speech recognition turns the audio into text, and speaker diarization groups the conversation by speaker."],
       ["Clinical workspace", "A drafting service organizes the transcript. The doctor can verify the transcript and edit the draft before making a prescribing decision."],
       ["Account delivery", "The planned release step links the approved prescription to the correct patient account and records the approval and release events."],
+      ["Patient reminders", "Planned WhatsApp reminders will use the medicine schedule and follow-up visit details approved by the doctor, with the patient’s opt-in."],
     ],
   },
   documentation: {
@@ -45,7 +47,7 @@ const pages = {
     label: "About NSENSE",
     title: "Built around the visit.",
     intro: "NSENSE is building tools that help doctors stay with the patient during the conversation and give patients a clear place to find approved prescriptions afterward.",
-    sections: [["Our V1 focus", "Consented recording, a speaker-labeled transcript, a reviewable clinical draft, and patient access to doctor-approved prescriptions."]],
+    sections: [["Our V1 focus", "Consented recording, a speaker-labeled transcript, a reviewable clinical draft, patient access to doctor-approved prescriptions, and planned WhatsApp reminders for medicines and follow-up visits."]],
   },
   compliance: {
     label: "Compliance center",
