@@ -115,6 +115,7 @@ export default function Home() {
         </div>
       </section>
       <Workflow />
+      <ClinicBrief />
       <motion.section
         className="trust-section"
         aria-labelledby="trust-heading"
@@ -150,7 +151,7 @@ export default function Home() {
           <div>
             <p className="eyebrow">Research · Planned</p>
             <h2>Nursing care plan generation</h2>
-            <p>A separate experiment to explore fine-tuning for structured nursing care plan drafts.</p>
+            <p>A planned fine-tuning experiment asks whether a model can turn a case description into a useful nursing care plan draft. Before clinical use, reviewers would need to check what the model omitted, what it added, and whether each proposed intervention follows from the case.</p>
           </div>
           <Link className="button button-dark" to="/research">Explore the research</Link>
         </div>
@@ -160,5 +161,34 @@ export default function Home() {
         <Link className="button button-dark" to="/contact">Contact NSENSE</Link>
       </section>
     </>
+  );
+}
+
+const designQuestions = [
+  ["A patient declines recording", "What happens to the appointment?", "The appointment continues. Recording depends on consent, so the doctor can carry on with the clinic’s usual documentation process.", "Consent is a choice the patient makes at the visit."],
+  ["The transcript mixes up speakers", "Who actually said that?", "A statement attributed to the doctor can mean something entirely different when it came from the patient. In the proposed workflow, the doctor checks the conversation and corrects the draft before approving any prescription.", "Speaker labels help navigation. Clinical interpretation still belongs to the doctor."],
+  ["Connectivity drops mid-visit", "What needs to survive an interruption?", "The V1 architecture calls for a local capture buffer and an upload queue. A clinic evaluation would need to test recovery after disconnects, including whether a retry duplicates or loses part of a visit.", "Reliable recovery is a design goal to verify during evaluation."],
+  ["A patient opens their account", "Which version do they see?", "A working draft may contain shorthand, unresolved questions, or wording the doctor wants to change. The patient-facing handoff starts only after the doctor approves and releases the prescription.", "A draft and a released prescription have different audiences."],
+];
+
+function ClinicBrief() {
+  const [index, setIndex] = useState(0);
+  const [, question, answer, takeaway] = designQuestions[index];
+  return (
+    <section className="brief-section" aria-labelledby="brief-title">
+      <div className="wrap">
+        <p className="eyebrow">Inside the clinic</p>
+        <h2 id="brief-title">When a visit takes a turn.</h2>
+        <p className="section-intro">Explore four situations that shape how we’re designing NSENSE for outpatient care.</p>
+        <div className="brief-layout">
+          <div className="brief-options" role="group" aria-label="Choose a clinic situation">
+            {designQuestions.map(([label], i) => <button type="button" key={label} aria-pressed={index === i} onClick={() => setIndex(i)}>{label}<ArrowUpRight aria-hidden="true" size={18}/></button>)}
+          </div>
+          <article className="brief-answer" aria-live="polite">
+            <div key={question} className="stage-enter"><h3>{question}</h3><p>{answer}</p><aside>{takeaway}</aside></div>
+          </article>
+        </div>
+      </div>
+    </section>
   );
 }

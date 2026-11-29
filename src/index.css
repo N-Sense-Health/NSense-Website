@@ -229,3 +229,13 @@ html:has(.cover) { scroll-behavior: smooth; }
   .button, .navigation > a, .navigation > a::after, .demo-progress li, .trust-questions summary, .trust-questions summary svg, .visit-switcher button { transition: none; }
   .button:not(:disabled):hover, .button:not(:disabled):active { transform: none; }
 }
+.brief-section { padding-block: clamp(4rem, 9vw, 9rem); background: #e9ecde; }
+.brief-section h2 { margin-block: .75rem 1rem; }
+.brief-layout { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(2rem, 7vw, 7rem); margin-top: 2.5rem; align-items: start; }
+.brief-options { display: grid; }
+.brief-options button { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.15rem .65rem; border-top: 1px solid #b9bead; text-align: left; cursor: pointer; }
+.brief-options button[aria-pressed="true"] { font-weight: 800; box-shadow: inset 3px 0 #687427; padding-left: 1.1rem; background: #dce3c8; }
+.brief-answer h3 { font: 400 clamp(2rem, 4vw, 3.8rem)/1.05 Georgia, serif; letter-spacing: -.05em; }
+.brief-answer p { margin-block: 1.25rem; line-height: 1.75; }
+.brief-answer aside { border-left: 3px solid #708038; padding-left: 1rem; font-weight: 700; }
+@media (max-width: 760px) { .brief-layout { grid-template-columns: 1fr; } }
