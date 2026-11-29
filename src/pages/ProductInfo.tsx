@@ -51,7 +51,7 @@ const pages = {
     label: "Compliance center",
     title: "Clinical deployment inquiries.",
     intro: "Discuss your institution’s privacy, security, and clinical governance requirements with NSENSE before any deployment.",
-    sections: [["Institutional review", "Use the security contact for questions about consent, data handling, access, and the documentation your review team needs."]],
+    sections: [["Institutional review", "Contact NSENSE for questions about consent, data handling, access, and the documentation your review team needs."]],
   },
 } as const;
 
@@ -75,12 +75,8 @@ export function Contact() {
     <article className="info-page wrap">
       <p className="eyebrow">Contact</p>
       <h1>Talk to NSENSE.</h1>
-      <p className="section-intro">Contact us about the consultation workflow, clinic access, or institutional review. Keep patient details out of your email.</p>
-      <div className="info-grid">
-        {[["General inquiries", "hello"], ["Clinic and partner inquiries", "sales"], ["Security inquiries", "security"]].map(([label, name]) => (
-          <section key={name}><h2>{label}</h2><a className="text-link" href={`mailto:${name}@nsense.health`}>{name}@nsense.health</a></section>
-        ))}
-      </div>
+      <p className="section-intro">Email us for general, clinic, partnership, privacy, or security inquiries. Keep patient details out of your email.</p>
+      <p className="mt-6"><a className="text-link" href="mailto:contact@nsense.co.in">contact@nsense.co.in</a></p>
     </article>
   );
 }
