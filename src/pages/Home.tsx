@@ -33,6 +33,7 @@ const visitViews = [
       ["Prescriptions", "Follow-up visit"],
       ["Status", "Reviewed and released by the doctor."],
       ["Patient view", "The account shows the approved prescription after release."],
+      ["WhatsApp reminders", "Planned medicine and follow-up visit reminders, with the patient’s opt-in."],
     ],
   },
 ];
@@ -67,6 +68,7 @@ const workflow = [
   { title: "Prepare a clinical draft", description: "AI organizes the conversation into a note the doctor can review and edit.", icon: ClipboardCheck },
   { title: "Approve the prescription", description: "The doctor reviews and explicitly approves the prescription before release.", icon: LockKeyhole },
   { title: "Deliver to the patient", description: "The patient receives the approved prescription in their own account.", icon: UserRound },
+  { title: "Remind on WhatsApp", description: "Planned reminders help patients keep track of medicines and follow-up visits. Patients opt in to reminders based on the doctor-approved plan.", icon: MessageSquareText },
 ];
 
 export function Workflow() {
@@ -75,7 +77,7 @@ export function Workflow() {
       <div>
         <p className="eyebrow">The consultation workflow</p>
         <h2 id="workflow-heading">From consent<br />to patient access.</h2>
-        <p className="section-intro">The V1 workflow follows an outpatient visit from the first conversation through prescription delivery.</p>
+        <p className="section-intro">The V1 workflow follows an outpatient visit from the first conversation through prescription delivery, with WhatsApp reminders planned for medicines and follow-up visits.</p>
       </div>
       <ol className="workflow-list">
         {workflow.map(({ title, description, icon: Icon }) => (
