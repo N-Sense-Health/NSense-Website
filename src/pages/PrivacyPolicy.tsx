@@ -24,7 +24,7 @@ export default function PrivacyPolicy() {
               ["5. Data Retention", "Retention periods are defined by customer contracts, clinical regulation obligations, and legal hold requirements where applicable."],
               ["6. User Rights", "Data principals may request access, correction, erasure, or consent updates through designated customer and NSENSE privacy channels."],
               ["7. International Transfer", "By default, sensitive workloads are hosted in approved regional infrastructure. Any transfer follows contractual and regulatory safeguards."],
-              ["8. Contact", "For privacy requests, contact privacy@nsense.health with your institution name, request scope, and verification details."],
+              ["8. Contact", "For privacy requests, contact contact@nsense.co.in with your institution name, request scope, and verification details."],
             ].map(([title, content]) => (
               <div key={title} className="rounded-xl border border-[#d8dad2] bg-[#efefe8] p-6">
                 <h2 className="text-xl font-semibold text-slate-900 mb-2">{title}</h2>
