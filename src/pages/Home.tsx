@@ -1,7 +1,65 @@
 import { Link } from "react-router-dom";
-import { AudioLines, ClipboardCheck, LockKeyhole, MessageSquareText, UserRound, ChevronDown, ArrowUpRight } from "lucide-react";
+import { AudioLines, ClipboardCheck, LockKeyhole, MessageSquareText, UserRound, ChevronDown, ArrowUpRight, ArrowDown } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
+import { useState } from "react";
 import ConsultationDemo from "../components/ConsultationDemo";
+
+const visitViews = [
+  {
+    label: "In the room",
+    context: "Sample consultation · Transcript",
+    title: "Follow-up visit",
+    lines: [
+      ["00:04 · Doctor", "What would you like to discuss today?"],
+      ["00:08 · Patient", "I’m here to review how things have been since my last visit."],
+      ["00:15 · Doctor", "Let’s go over that together and confirm your follow-up plan."],
+    ],
+  },
+  {
+    label: "At the desk",
+    context: "Sample consultation · Clinical draft",
+    title: "Ready for doctor review",
+    lines: [
+      ["Reason for visit", "Follow-up to review progress since the previous appointment."],
+      ["Plan", "Discuss how things have changed and confirm the follow-up plan."],
+      ["Review status", "The doctor checks the draft against the conversation and can edit it."],
+    ],
+  },
+  {
+    label: "With the patient",
+    context: "Sample consultation · Patient account",
+    title: "What Alex receives",
+    lines: [
+      ["Prescriptions", "Follow-up visit"],
+      ["Status", "Reviewed and released by the doctor."],
+      ["Patient view", "The account shows the approved prescription after release."],
+    ],
+  },
+];
+
+function VisitPreview() {
+  const [selected, setSelected] = useState(0);
+  const view = visitViews[selected];
+
+  return (
+    <section className="visit-preview" aria-label="Explore a sample visit">
+      <div className="visit-switcher" role="group" aria-label="Perspective">
+        {visitViews.map(({ label }, index) => (
+          <button key={label} type="button" aria-pressed={selected === index} aria-controls="visit-preview-content" onClick={() => setSelected(index)}>{label}</button>
+        ))}
+      </div>
+      <div id="visit-preview-content" className="visit-preview-content" aria-live="polite">
+        <div className="stage-enter" key={view.label}>
+          <p className="eyebrow">{view.context}</p>
+          <h2>{view.title}</h2>
+          <dl>
+            {view.lines.map(([label, line]) => <div key={label}><dt>{label}</dt><dd>{line}</dd></div>)}
+          </dl>
+        </div>
+      </div>
+    </section>
+  );
+}
 
 const workflow = [
   { title: "Record with consent", description: "Confirm the patient’s consent before starting the visit recording.", icon: AudioLines },
@@ -33,35 +91,27 @@ export default function Home() {
 
   return (
     <>
-      <section className="hero">
-        <div className="wrap hero-grid">
-          <div className="hero-copy">
-            <p className="eyebrow"><span className="signal" /> Doctor–patient consultations</p>
-            <h1>Stay with the <em>conversation.</em></h1>
-            <p className="hero-description">NSENSE is building a consultation workspace that turns consented conversations into clinical drafts and brings doctor-approved prescriptions back to patients.</p>
-            <div className="actions">
-              <Link className="button button-primary" to="/platform">Try the sample consultation</Link>
-              <Link className="text-link" to="/security">How consent works</Link>
-            </div>
+      <section className="cover wrap" aria-labelledby="cover-heading">
+        <div className="cover-copy">
+          <p className="eyebrow">For outpatient clinics</p>
+          <h1 id="cover-heading">The visit<br />comes <em>first.</em></h1>
+          <p className="section-intro">NSENSE is building a workspace for Indian outpatient clinics. Record with consent, review the clinical draft, and send the doctor-approved prescription to the patient’s account.</p>
+          <div className="actions">
+            <a className="button button-dark" href="#sample-visit">Walk through a visit <ArrowDown size={17} aria-hidden="true" /></a>
+            <Link className="text-link" to="/contact">Talk to us</Link>
+          </div>
+        </div>
+        <VisitPreview />
+      </section>
+      <section className="sample-section" id="sample-visit" tabIndex={-1} aria-labelledby="sample-heading">
+        <div className="wrap sample-grid">
+          <div className="sample-copy">
+            <p className="eyebrow">Interactive product preview</p>
+            <h2 id="sample-heading">A follow-up, from start to finish.</h2>
+            <p>Alex Morgan is back for a follow-up. Take the doctor’s seat. Ask for recording consent, check who said what, edit the draft, and see what Alex receives after you release the sample prescription.</p>
+            <p className="sample-disclosure">Fictional data. Your microphone stays off.</p>
           </div>
           <ConsultationDemo />
-        </div>
-      </section>
-      <section className="wrap clinic-section" aria-labelledby="clinic-heading">
-        <p className="eyebrow">Built for outpatient care</p>
-        <h2 id="clinic-heading">One visit. Two responsibilities.</h2>
-        <p className="section-intro">Doctors need to verify the record. Patients need a clear place to find what was prescribed. NSENSE is designed around that handoff, informed by the pace and language of consultations in Indian clinics.</p>
-        <div className="clinic-grid">
-          <article>
-            <ClipboardCheck aria-hidden="true" />
-            <h3>For the doctor</h3>
-            <p>Give the patient your attention during the visit. Afterward, read the conversation by speaker, correct the draft, and decide whether a prescription is ready to release.</p>
-          </article>
-          <article>
-            <UserRound aria-hidden="true" />
-            <h3>For the patient</h3>
-            <p>Decide whether the visit can be recorded. After the consultation, find the approved prescription in your own account without sorting through the working notes.</p>
-          </article>
         </div>
       </section>
       <Workflow />
