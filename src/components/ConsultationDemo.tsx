@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Activity, Check, Circle, FileText, LockKeyhole, Mic, Square } from "lucide-react";
+import { Activity, Check, ChevronDown, Circle, FileText, Mic, Square } from "lucide-react";
 
 const transcript = [
   { time: "00:04", speaker: "Doctor", text: "What would you like to discuss today?" },
@@ -9,6 +9,16 @@ const transcript = [
 
 const sampleDraft = "Follow-up visit. Patient wishes to review progress since the previous appointment. Follow-up plan to be confirmed by the doctor.";
 const phases = ["Consent", "Record", "Transcript", "Draft", "Approve", "Delivery"];
+
+function SampleTranscript() {
+  return (
+    <ol className="transcript">
+      {transcript.map(({ time, speaker, text }) => (
+        <li key={time}><time>{time}</time><div><strong>{speaker}</strong><p>{text}</p></div></li>
+      ))}
+    </ol>
+  );
+}
 
 export default function ConsultationDemo() {
   const [consent, setConsent] = useState(false);
@@ -32,16 +42,23 @@ export default function ConsultationDemo() {
             </div>
             {step === 0 ? <label className="consent"><input type="checkbox" checked={consent} onChange={e => setConsent(e.target.checked)} /> Confirm consent for this sample visit</label> : <p className="sample-note">The sample is simulating a recording. Your microphone stays off.</p>}
           </>}
-          {step === 2 && <ol className="transcript">
-            {transcript.map(({ time, speaker, text }) => <li key={time}><time>{time}</time><div><strong>{speaker}</strong><p>{text}</p></div></li>)}
-          </ol>}
+          {step === 2 && <SampleTranscript />}
           {step === 3 && <>
             <label className="draft-label" htmlFor="clinical-draft"><FileText size={16} aria-hidden="true" /> Sample AI clinical draft</label>
             <textarea id="clinical-draft" rows={4} value={draft} onChange={e => setDraft(e.target.value)} />
-            <p className="sample-note">Review the draft and approve the fictional prescription placeholder. This sample contains no medication or dosage.</p>
+            <details className="draft-source">
+              <summary>Check against the transcript <ChevronDown size={16} aria-hidden="true" /></summary>
+              <SampleTranscript />
+            </details>
+            <p className="sample-note">Approve the sample prescription after reviewing the draft.</p>
           </>}
           {step === 4 && <div className="demo-result"><Check aria-hidden="true" /><div><strong>Sample prescription approved</strong><p>Release it to Alex’s sample patient account.</p></div></div>}
-          {step === 5 && <div className="demo-result"><LockKeyhole aria-hidden="true" /><div><strong>Visible in Alex’s sample account</strong><p>The account displays the approved prescription placeholder.</p></div></div>}
+          {step === 5 && <article className="patient-preview">
+            <p className="demo-label">Alex’s sample account · Prescriptions</p>
+            <h3>Follow-up visit</h3>
+            <p><Check size={16} aria-hidden="true" /> Reviewed and released by the doctor</p>
+            <p className="sample-note">Fictional prescription. This example contains no medication or dosage.</p>
+          </article>}
         </div>
         <div className="demo-actions">
           {step < 5 && <button type="button" className="button button-primary" disabled={(step === 0 && !consent) || (step === 3 && !draft.trim())} onClick={() => setStep(step + 1)}>
