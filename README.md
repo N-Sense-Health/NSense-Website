@@ -1,57 +1,63 @@
 <p align="center">
-  <img src="docs/brand/readme-cover.svg" width="1200" alt="NSENSE — The visit comes first. Doctor–patient consultation software in signature citron, charcoal, and porcelain." />
+  <img src="docs/brand/readme-cover.svg" width="1200" alt="NSENSE — The visit comes first. A workspace for the doctor–patient conversation." />
 </p>
 
 <p align="center">
-  <a href="https://nsense.co.in">Visit NSENSE</a> &nbsp;·&nbsp;
-  <a href="https://nsense.co.in/platform">Explore the consultation</a> &nbsp;·&nbsp;
-  <a href="mailto:contact@nsense.co.in">Contact us</a>
+  <a href="https://nsense.co.in"><strong>Explore NSENSE</strong></a> &nbsp; / &nbsp;
+  <a href="https://nsense.co.in/platform">Try a consultation</a> &nbsp; / &nbsp;
+  <a href="mailto:contact@nsense.co.in">Get in touch</a>
 </p>
 
-## Built around the appointment
+NSENSE is building a consultation workspace for Indian outpatient clinics. It brings consented recording, speaker-labeled transcripts, editable clinical drafts, and doctor-approved prescriptions into the same visit. Patients receive the released prescription in their account.
 
-NSENSE is building a consultation workspace for Indian outpatient clinics. The workflow begins with the patient’s consent and carries the conversation through a speaker-labeled transcript, an editable clinical draft, and a prescription reviewed and released by the doctor.
+<p align="center">
+  <img src="docs/brand/consultation-flow.svg" width="1200" alt="The proposed workflow moves from patient consent to speaker transcript, clinical draft, doctor approval, and patient access." />
+</p>
 
-Patients receive the approved prescription in their account. Planned WhatsApp reminders help them keep track of medicines and follow-up visits, with their opt-in and the doctor-approved plan.
+## Step inside a consultation
 
-## Inside a visit
+The website lets you explore the same fictional visit from the conversation, the doctor’s desk, and the patient’s account. In the walkthrough, confirm consent, simulate a recording, read the transcript, edit the draft, then approve and release the sample prescription.
 
-| Moment | What happens |
-| --- | --- |
-| Consent | The patient agrees to recording before capture begins. |
-| Conversation | Speech is transcribed with doctor and patient speaker labels. |
-| Clinical review | AI prepares a draft for the doctor to check and edit against the transcript. |
-| Approval | The doctor explicitly approves and releases the prescription. |
-| Patient access | The approved prescription appears in the patient’s account. |
-| Aftercare · planned | Patients can opt in to WhatsApp medicine and follow-up reminders. |
+Capture, AI drafting, and account delivery are simulated with prewritten browser data. The Firebase sign-in integration requires deployment configuration.
 
-## Explore this repository
+<p align="center">
+  <a href="https://nsense.co.in/platform"><strong>Walk through the sample visit</strong></a>
+</p>
 
-This repository powers the public NSENSE website and its interactive product preview.
+<p align="center">
+  <img src="docs/brand/patient-reminders.svg" width="1200" alt="Planned WhatsApp reminders for medicines and follow-up visits, with patient opt-in and the doctor-approved plan. Message examples are illustrative." />
+</p>
 
-- Switch between the conversation, the doctor’s draft, and the patient account.
-- Walk through sample consent, simulated recording, transcript review, draft editing, approval, and delivery.
-- Explore clinic scenarios involving consent, speaker attribution, interrupted connectivity, and record release.
-- Read about the consultation architecture, privacy goals, and future research.
+WhatsApp medicine and follow-up reminders are planned. The reminders shown above illustrate the patient experience being designed.
 
-The walkthrough uses fictional, prewritten data in the browser. Capture, AI drafting, prescription release, and patient delivery are simulated. WhatsApp reminders are planned. The Firebase sign-in integration is present and requires deployment configuration.
+<p align="center">
+  <img src="docs/brand/architecture.svg" width="1200" alt="The intended product architecture assigns capture, processing, clinical review, and patient delivery distinct responsibilities." />
+</p>
 
-### Nursing care plan research
+<details>
+<summary><strong>Explore the design questions</strong></summary>
 
-A separate planned experiment explores fine-tuning for structured nursing care plan drafts. Its evaluation would examine factual consistency, omissions, unsupported additions, and usefulness with nursing experts. The module is experimental and has no clinical validation or deployment.
+- **Patient choice** — Recording begins after consent. A patient can decline and continue the appointment.
+- **Speaker attribution** — The doctor checks who said what before relying on a draft.
+- **Interrupted connectivity** — The intended capture buffer and upload queue need recovery testing during clinic evaluation.
+- **Clinical release** — The patient receives the prescription after the doctor explicitly approves and releases it.
 
-## The NSENSE identity
+</details>
 
-| Element | Specification | Use |
-| --- | --- | --- |
-| Signature citron | `#E8FF4F` | Custom N mark, primary actions, and selected states |
-| Charcoal | `#171919` | Navigation, product surfaces, and primary text |
-| Porcelain | `#F6F5F1` | Page backgrounds and text on charcoal |
-| Manrope | Sans serif | Interface and body copy |
-| IBM Plex Mono | Monospace | Transcript timestamps, metadata, and progress |
-| Custom N | Shared geometry | Website wordmark and favicon |
+<p align="center">
+  <img src="docs/brand/research.svg" width="1200" alt="Planned nursing care plan research explores structured drafts and expert evaluation for factual consistency, omissions, and usefulness." />
+</p>
 
-Use the existing mark geometry in [Brand.tsx](src/components/Brand.tsx) and [nsense.svg](public/nsense.svg). The interface uses rounded surfaces, pill controls, clear focus states, and motion that respects reduced-motion preferences. Brand colors live in [src/index.css](src/index.css).
+A separate experimental module explores nursing care plan generation and fine-tuning. It has no clinical validation or deployment. Evaluation would involve nursing experts and case-grounded review.
+
+<p align="center">
+  <img src="docs/brand/identity.svg" width="1200" alt="NSENSE identity uses citron E8FF4F, charcoal 171919, porcelain F6F5F1, Manrope, IBM Plex Mono, and the custom N mark." />
+</p>
+
+The shared N geometry lives in [Brand.tsx](src/components/Brand.tsx) and [nsense.svg](public/nsense.svg). Brand tokens, responsive layouts, and reduced-motion styles live in [src/index.css](src/index.css).
+
+<details>
+<summary><strong>Development, configuration, and deployment</strong></summary>
 
 ## Run locally
 
@@ -98,15 +104,18 @@ public/
 docs/brand/     README artwork
 ```
 
-## Working on NSENSE
+</details>
 
-Start a feature branch, keep the change focused, and run `npm run lint` and `npm run build` before opening a pull request. For interface changes, check the full interaction at desktop and mobile widths, including keyboard access and reduced motion.
+## Build with care
 
-Describe product capabilities according to their implementation status. Keep the doctor’s approval and the patient’s consent visible throughout the consultation story.
+Start a feature branch and run TypeScript checking and the production build before opening a pull request. For interface changes, check desktop and mobile layouts, keyboard access, and reduced motion.
+
+Keep capability descriptions aligned with implementation status, including the patient’s consent and the doctor’s approval.
 
 ---
 
 <p align="center">
   <strong>NSENSE</strong><br />
+  <a href="https://nsense.co.in">nsense.co.in</a> &nbsp; · &nbsp;
   <a href="mailto:contact@nsense.co.in">contact@nsense.co.in</a>
 </p>
