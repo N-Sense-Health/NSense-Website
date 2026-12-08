@@ -1,16 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="440" viewBox="0 0 1200 440" role="img" aria-labelledby="title desc">
-<title id="title">NSENSE — The visit comes first.</title>
-<desc id="desc">NSENSE branding in citron, charcoal, and porcelain with the custom N mark.</desc>
-<rect width="1200" height="440" rx="32" fill="#171919"/>
-<path d="M0 30 10 2h11l24 25L55 0h11L54 38H43L19 14 10 38Z" transform="translate(64 52)" fill="#E8FF4F"/>
-<text x="150" y="83" fill="#F6F5F1" font-family="Arial, sans-serif" font-size="29" font-weight="700" letter-spacing="2">NSENSE</text>
-<text x="64" y="205" fill="#F6F5F1" font-family="Arial, sans-serif" font-size="76" font-weight="700" letter-spacing="-4">The visit comes first.</text>
-<text x="66" y="262" fill="#CDD1C6" font-family="Arial, sans-serif" font-size="23">A workspace for the doctor–patient conversation.</text>
-<rect x="64" y="322" width="1072" height="1" fill="#42473E"/>
-<text x="66" y="372" fill="#E8FF4F" font-family="monospace" font-size="17">CONSENT</text>
-<text x="278" y="372" fill="#F6F5F1" font-family="monospace" font-size="17">TRANSCRIPT</text>
-<text x="526" y="372" fill="#F6F5F1" font-family="monospace" font-size="17">DOCTOR REVIEW</text>
-<text x="835" y="372" fill="#F6F5F1" font-family="monospace" font-size="17">PATIENT ACCESS</text>
-<rect x="1156" y="48" width="6" height="344" rx="3" fill="#E8FF4F"/>
-</svg>
-
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="590" viewBox="0 0 1200 590" role="img" aria-labelledby="title"><title id="title">NSENSE. The visit comes first. A consultation workspace for Indian outpatient clinics.</title><rect x="0" y="0" width="1200" height="590" rx="32" fill="#171919" stroke="none"/><path transform="translate(56 48) scale(1)" fill="#E8FF4F" d="M0 30 10 2h11l24 25L55 0h11L54 38H43L19 14 10 38Z"/><text x="143" y="79" fill="#F6F5F1" font-family="Arial, sans-serif" font-size="28" font-weight="700" letter-spacing="3">NSENSE</text><text x="56" y="155" fill="#E8FF4F" font-family="Arial, sans-serif" font-size="15" font-weight="500" letter-spacing="2">DESIGNED AROUND THE APPOINTMENT</text><text x="52" y="252" fill="#F6F5F1" font-family="Arial, sans-serif" font-size="96" font-weight="700" letter-spacing="-6">The visit</text><text x="52" y="355" fill="#E8FF4F" font-family="Arial, sans-serif" font-size="96" font-weight="700" letter-spacing="-6">comes first.</text><text x="58" y="417" fill="#D0D4C9" font-family="Arial, sans-serif" font-size="25" font-weight="400" >More attention to the conversation.</text><text x="58" y="452" fill="#B9C0B1" font-family="Arial, sans-serif" font-size="22" font-weight="400" >A considered path from consent to patient access.</text><g transform="translate(838 154)"><path transform="translate(0 0) scale(3.45)" fill="#E8FF4F" d="M0 30 10 2h11l24 25L55 0h11L54 38H43L19 14 10 38Z"/><circle cx="114" cy="65" r="161" fill="none" stroke="#3D4435"/><circle cx="114" cy="65" r="188" fill="none" stroke="#2D332A"/><circle cx="114" cy="65" r="214" fill="none" stroke="#252B22"/></g><path d="M56 503H1144" stroke="#444C3B"/><text x="58" y="547" fill="#B9C0B1" font-family="Arial, sans-serif" font-size="15" font-weight="500" letter-spacing="2">CONSULTATION WORKSPACE</text><text x="827" y="547" fill="#E8FF4F" font-family="Arial, sans-serif" font-size="15" font-weight="500" letter-spacing="2">NSENSE.CO.IN</text></svg>
