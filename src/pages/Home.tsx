@@ -3,64 +3,7 @@ import { AudioLines, ClipboardCheck, LockKeyhole, MessageSquareText, UserRound, 
 import { motion, useReducedMotion } from "motion/react";
 import { useState } from "react";
 import ConsultationDemo from "../components/ConsultationDemo";
-
-const visitViews = [
-  {
-    label: "In the room",
-    context: "Sample consultation · Transcript",
-    title: "Follow-up visit",
-    lines: [
-      ["00:04 · Doctor", "What would you like to discuss today?"],
-      ["00:08 · Patient", "I’m here to review how things have been since my last visit."],
-      ["00:15 · Doctor", "Let’s go over that together and confirm your follow-up plan."],
-    ],
-  },
-  {
-    label: "At the desk",
-    context: "Sample consultation · Clinical draft",
-    title: "Ready for doctor review",
-    lines: [
-      ["Reason for visit", "Follow-up to review progress since the previous appointment."],
-      ["Plan", "Discuss how things have changed and confirm the follow-up plan."],
-      ["Review status", "The doctor checks the draft against the conversation and can edit it."],
-    ],
-  },
-  {
-    label: "With the patient",
-    context: "Sample consultation · Patient account",
-    title: "What Alex receives",
-    lines: [
-      ["Prescriptions", "Follow-up visit"],
-      ["Status", "Reviewed and released by the doctor."],
-      ["Patient view", "The account shows the approved prescription after release."],
-      ["WhatsApp reminders", "Planned medicine and follow-up visit reminders, with the patient’s opt-in."],
-    ],
-  },
-];
-
-function VisitPreview() {
-  const [selected, setSelected] = useState(0);
-  const view = visitViews[selected];
-
-  return (
-    <section className="visit-preview" aria-label="Explore a sample visit">
-      <div className="visit-switcher" role="group" aria-label="Perspective">
-        {visitViews.map(({ label }, index) => (
-          <button key={label} type="button" aria-pressed={selected === index} aria-controls="visit-preview-content" onClick={() => setSelected(index)}>{label}</button>
-        ))}
-      </div>
-      <div id="visit-preview-content" className="visit-preview-content" aria-live="polite">
-        <div className="stage-enter" key={view.label}>
-          <p className="eyebrow">{view.context}</p>
-          <h2>{view.title}</h2>
-          <dl>
-            {view.lines.map(([label, line]) => <div key={label}><dt>{label}</dt><dd>{line}</dd></div>)}
-          </dl>
-        </div>
-      </div>
-    </section>
-  );
-}
+import ConsultationMotion, { AftercareMotion } from "../components/ConsultationMotion";
 
 const workflow = [
   { title: "Record with consent", description: "Confirm the patient’s consent before starting the visit recording.", icon: AudioLines },
@@ -103,7 +46,7 @@ export default function Home() {
             <Link className="text-link" to="/contact">Talk to us</Link>
           </div>
         </div>
-        <VisitPreview />
+        <ConsultationMotion />
       </section>
       <section className="sample-section" id="sample-visit" tabIndex={-1} aria-labelledby="sample-heading">
         <div className="wrap sample-grid">
@@ -117,6 +60,7 @@ export default function Home() {
         </div>
       </section>
       <Workflow />
+      <AftercareMotion />
       <ClinicBrief />
       <motion.section
         className="trust-section"
