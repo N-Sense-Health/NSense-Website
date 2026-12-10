@@ -1,9 +1,10 @@
 import { Link } from "react-router-dom";
-import { AudioLines, ClipboardCheck, LockKeyhole, MessageSquareText, UserRound, ChevronDown, ArrowUpRight, ArrowDown } from "lucide-react";
+import { AudioLines, ClipboardCheck, LockKeyhole, MessageSquareText, UserRound, ChevronDown, ArrowUpRight } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { useState } from "react";
+import { OpeningConversation, VisitStory, AttentionSection } from "../components/VisitExperience";
 import ConsultationDemo from "../components/ConsultationDemo";
-import ConsultationMotion, { AftercareMotion } from "../components/ConsultationMotion";
+import { AftercareMotion } from "../components/ConsultationMotion";
 
 const workflow = [
   { title: "Record with consent", description: "Confirm the patient’s consent before starting the visit recording.", icon: AudioLines },
@@ -36,18 +37,9 @@ export default function Home() {
 
   return (
     <>
-      <section className="cover wrap" aria-labelledby="cover-heading">
-        <div className="cover-copy">
-          <p className="eyebrow">For outpatient clinics</p>
-          <h1 id="cover-heading">The visit<br />comes <em>first.</em></h1>
-          <p className="section-intro">NSENSE is building a workspace for Indian outpatient clinics. Record with consent, review the clinical draft, and send the doctor-approved prescription to the patient’s account.</p>
-          <div className="actions">
-            <a className="button button-dark" href="#sample-visit">Walk through a visit <ArrowDown size={17} aria-hidden="true" /></a>
-            <Link className="text-link" to="/contact">Talk to us</Link>
-          </div>
-        </div>
-        <ConsultationMotion />
-      </section>
+      <OpeningConversation />
+      <AttentionSection />
+      <VisitStory />
       <section className="sample-section" id="sample-visit" tabIndex={-1} aria-labelledby="sample-heading">
         <div className="wrap sample-grid">
           <div className="sample-copy">
@@ -59,7 +51,7 @@ export default function Home() {
           <ConsultationDemo />
         </div>
       </section>
-      <Workflow />
+
       <AftercareMotion />
       <ClinicBrief />
       <motion.section
