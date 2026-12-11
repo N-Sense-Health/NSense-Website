@@ -58,3 +58,13 @@ Add `research.nsense.co.in` as a custom domain on the existing Netlify site. If 
 Use `npm run lint` and `npm run build`. Verify the sample workspace at `http://localhost:3000/workspace`.
 
 Run `npm run test:research-rules` with Java 21 or newer available. The command starts an isolated Firestore emulator with project `demo-nsense-research` and verifies access, roles, revocation, version checks, and record validation. Use `VITE_RESEARCH_USE_EMULATORS=true` only for local development. Deploy the reviewed rules before using the cloud workspace.
+
+## Provisioned research backend
+
+Firebase project `nsense-research` is provisioned on the Spark plan. The Web app is registered, Email/Password authentication is enabled, the default Firestore database is in `asia-south1` (Mumbai), and the tested rules are published. `researchMembers/aditya@nsense.co.in` is bootstrapped with the owner role. The owner still needs to create the authentication account and verify the email; no password has been generated or stored by this setup.
+
+The existing Netlify `nsense` project has the four `VITE_RESEARCH_FIREBASE_*` build values. Netlify treats these client identifiers as secrets in its settings; `SECRETS_SCAN_OMIT_KEYS` excludes only those four public Firebase identifiers from output scanning because Vite includes them in the browser bundle. Access remains controlled by Firebase Authentication and the deployed Firestore rules.
+
+Firebase authorizes `research.nsense.co.in`. No additional review domain was added to the authentication allowlist.
+
+`research.nsense.co.in` is active as a domain alias on the existing Netlify `nsense` project, using Netlify DNS and HTTPS. PR #11 was merged separately during provisioning; its existing production branch (`main`) now serves both hosts. Production was rebuilt with the Firebase values, and the live research login is enabled. No separate Netlify project or research deployment branch was needed. Anonymous access to the live owner record was verified to return 403. The owner still needs to create the invited authentication account with `aditya@nsense.co.in`, choose a password, and verify the email before entering the workspace.
