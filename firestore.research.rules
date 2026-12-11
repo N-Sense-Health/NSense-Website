@@ -1,0 +1,82 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function verified() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+    function email() {
+      return request.auth.token.email.lower();
+    }
+    function memberPath() {
+      return /databases/$(database)/documents/researchMembers/$(email());
+    }
+    function member() {
+      return verified() && exists(memberPath());
+    }
+    function role() {
+      return get(memberPath()).data.role;
+    }
+    function admin() {
+      return member() && role() in ['owner', 'admin'];
+    }
+    function editor() {
+      return member() && role() in ['owner', 'admin', 'editor'];
+    }
+    function validMember(id) {
+      let data = request.resource.data;
+      return data.keys().hasOnly(['id', 'email', 'name', 'role', 'createdAt'])
+        && data.keys().hasAll(['id', 'email', 'name', 'role', 'createdAt'])
+        && data.id == id && data.email == id && id == id.lower()
+        && data.email is string && data.email.size() <= 254
+        && data.name is string && data.name.size() > 0 && data.name.size() <= 80
+        && data.role in ['admin', 'editor', 'viewer']
+        && data.createdAt is number;
+    }
+    function validItem(id) {
+      let data = request.resource.data;
+      return data.keys().hasOnly(['id', 'kind', 'title', 'description', 'projectId', 'status', 'priority', 'assignee', 'due', 'color', 'x', 'y', 'version', 'createdBy', 'updatedBy', 'createdAt', 'updatedAt', 'archived'])
+        && data.keys().hasAll(['id', 'kind', 'title', 'description', 'projectId', 'status', 'priority', 'assignee', 'due', 'color', 'x', 'y', 'version', 'createdBy', 'updatedBy', 'createdAt', 'updatedAt', 'archived'])
+        && data.id == id
+        && data.kind in ['project', 'task', 'idea']
+        && data.title is string && data.title.size() > 0 && data.title.size() <= 160
+        && data.description is string && data.description.size() <= 12000
+        && data.projectId is string && data.projectId.size() <= 200
+        && data.status in ['Backlog', 'In progress', 'In review', 'Done']
+        && data.priority in ['Low', 'Medium', 'High']
+        && data.assignee is string && data.assignee.size() <= 254
+        && data.due is string && data.due.size() <= 10
+        && data.color in ['citron', 'peach', 'lilac', 'white']
+        && data.x is number && data.x >= 0 && data.x <= 1200
+        && data.y is number && data.y >= 0 && data.y <= 100000
+        && data.version is int && data.version > 0
+        && data.createdBy is string && data.createdBy.size() <= 254
+        && data.updatedBy == email()
+        && data.createdAt is number && data.updatedAt is number
+        && data.archived is bool;
+    }
+    match /researchMembers/{id} {
+      allow get: if member() || (verified() && id == email());
+      allow list: if member();
+      allow create: if admin() && id != email() && validMember(id);
+      allow update: if admin() && id != email()
+        && resource.data.role != 'owner' && validMember(id)
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if admin() && id != email() && resource.data.role != 'owner';
+    }
+    match /researchItems/{id} {
+      allow read: if member();
+      allow create: if editor() && validItem(id)
+        && request.resource.data.version == 1
+        && request.resource.data.createdBy == email();
+      allow update: if editor() && validItem(id)
+        && request.resource.data.version == resource.data.version + 1
+        && request.resource.data.createdBy == resource.data.createdBy
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.kind == resource.data.kind;
+      allow delete: if false;
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
