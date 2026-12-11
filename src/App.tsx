@@ -1,7 +1,7 @@
 /** @license SPDX-License-Identifier: Apache-2.0 */
 
 import { BrowserRouter as Router, Link, Routes, Route, useLocation } from "react-router-dom";
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { AuthProvider } from "./context/AuthContext";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
@@ -11,6 +11,8 @@ import ProductInfo, { Contact } from "./pages/ProductInfo";
 import Login from "./pages/Login";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import TermsOfService from "./pages/TermsOfService";
+
+const ResearchApp = lazy(() => import("./research/ResearchApp"));
 
 function Site() {
   const { pathname } = useLocation();
@@ -49,5 +51,12 @@ function Site() {
 }
 
 export default function App() {
+  const isWorkspace = window.location.hostname === "research.nsense.co.in"
+    || /^\/workspace(?:\/|$)/.test(window.location.pathname);
+  if (isWorkspace) return (
+    <Suspense fallback={<div role="status">Opening research…</div>}>
+      <ResearchApp />
+    </Suspense>
+  );
   return <AuthProvider><Router><Site /></Router></AuthProvider>;
 }
