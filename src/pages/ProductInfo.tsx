@@ -80,7 +80,7 @@ export function Contact() {
     <article className="info-page wrap">
       <p className="eyebrow">Contact</p>
       <h1>Talk to NSENSE.</h1>
-      <p className="section-intro">Email us for general, clinic, partnership, privacy, or security inquiries. Keep patient details out of your email.</p>
+      <p className="section-intro">Email us about using NSENSE as a patient, clinic adoption, partnerships, privacy, or security. Keep patient details out of your email.</p>
       <p className="mt-6"><a className="text-link" href="mailto:contact@nsense.co.in">contact@nsense.co.in</a></p>
     </article>
   );

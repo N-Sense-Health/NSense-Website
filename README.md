@@ -123,3 +123,7 @@ Keep capability descriptions aligned with implementation status, including the p
   <a href="https://nsense.co.in">nsense.co.in</a> &nbsp; · &nbsp;
   <a href="mailto:contact@nsense.co.in">contact@nsense.co.in</a>
 </p>
+
+### For patients and clinics
+
+The public homepage offers both patient and clinic perspectives. The [patient experience](https://nsense.co.in/patients) explains planned approved prescriptions, accessible visit records, and opted-in WhatsApp reminders through a fictional browser-only account. No real patient data is collected, no messages are sent, and access or pricing is not implied to be available.

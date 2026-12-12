@@ -1,3 +1,4 @@
+import PatientExperience from "../components/PatientExperience";
 import FeatureSpotlight from "../components/FeatureSpotlight";
 import { usePublicMotion } from "../context/PublicMotion";
 import { Link } from "react-router-dom";
@@ -105,6 +106,7 @@ export default function Home() {
   return (
     <>
       <VisitHero />
+      <PatientExperience />
       <VisitConnection />
       <ClinicDay />
       <VisitStory />
@@ -203,15 +205,15 @@ export default function Home() {
       </section>
       <section className="wrap clinic-section closing-section">
         <div>
-          <p className="eyebrow">For clinics and partners</p>
+          <p className="eyebrow">For patients, clinics and partners</p>
           <h2>
             What does your
             <br />
-            clinic day need?
+            care journey need?
           </h2>
           <p className="section-intro">
-            Tell us how you organize appointments, document consultations, and
-            keep patients informed. Help shape what comes next.
+            Tell us what you need from a visit — whether you’re receiving care
+            or providing it. Help shape what comes next.
           </p>
         </div>
         <Link className="button button-dark" to="/contact">
