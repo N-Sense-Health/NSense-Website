@@ -1,6 +1,13 @@
+import { PublicMotionProvider } from "./context/PublicMotion";
 /** @license SPDX-License-Identifier: Apache-2.0 */
 
-import { BrowserRouter as Router, Link, Routes, Route, useLocation } from "react-router-dom";
+import {
+  BrowserRouter as Router,
+  Link,
+  Routes,
+  Route,
+  useLocation,
+} from "react-router-dom";
 import { lazy, Suspense, useEffect } from "react";
 import { AuthProvider } from "./context/AuthContext";
 import Header from "./components/Header";
@@ -24,27 +31,48 @@ function Site() {
 
   return (
     <>
-      <a className="skip-link" href="#content">Skip to content</a>
+      <a className="skip-link" href="#content">
+        Skip to content
+      </a>
       <Header />
       <main id="content" tabIndex={-1}>
         <div className="page-enter" key={pathname}>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/platform" element={<Platform />} />
-          <Route path="/features" element={<FeatureScope full />} />
-          <Route path="/technology" element={<ProductInfo page="technology" />} />
-          <Route path="/security" element={<ProductInfo page="security" />} />
-          <Route path="/documentation" element={<ProductInfo page="documentation" />} />
-          <Route path="/about" element={<ProductInfo page="about" />} />
-          <Route path="/research" element={<ProductInfo page="research" />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-          <Route path="/terms-of-service" element={<TermsOfService />} />
-          <Route path="/compliance-center" element={<ProductInfo page="compliance" />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="/signup" element={<Contact />} />
-          <Route path="*" element={<div className="wrap info-page"><h1>Page unavailable.</h1><Link className="button button-dark" to="/">Back to NSENSE</Link></div>} />
-        </Routes>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/platform" element={<Platform />} />
+            <Route path="/features" element={<FeatureScope full />} />
+            <Route
+              path="/technology"
+              element={<ProductInfo page="technology" />}
+            />
+            <Route path="/security" element={<ProductInfo page="security" />} />
+            <Route
+              path="/documentation"
+              element={<ProductInfo page="documentation" />}
+            />
+            <Route path="/about" element={<ProductInfo page="about" />} />
+            <Route path="/research" element={<ProductInfo page="research" />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+            <Route path="/terms-of-service" element={<TermsOfService />} />
+            <Route
+              path="/compliance-center"
+              element={<ProductInfo page="compliance" />}
+            />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="/signup" element={<Contact />} />
+            <Route
+              path="*"
+              element={
+                <div className="wrap info-page">
+                  <h1>Page unavailable.</h1>
+                  <Link className="button button-dark" to="/">
+                    Back to NSENSE
+                  </Link>
+                </div>
+              }
+            />
+          </Routes>
         </div>
       </main>
       <Footer />
@@ -53,12 +81,22 @@ function Site() {
 }
 
 export default function App() {
-  const isWorkspace = window.location.hostname === "research.nsense.co.in"
-    || /^\/workspace(?:\/|$)/.test(window.location.pathname);
-  if (isWorkspace) return (
-    <Suspense fallback={<div role="status">Opening research…</div>}>
-      <ResearchApp />
-    </Suspense>
+  const isWorkspace =
+    window.location.hostname === "research.nsense.co.in" ||
+    /^\/workspace(?:\/|$)/.test(window.location.pathname);
+  if (isWorkspace)
+    return (
+      <Suspense fallback={<div role="status">Opening research…</div>}>
+        <ResearchApp />
+      </Suspense>
+    );
+  return (
+    <AuthProvider>
+      <Router>
+        <PublicMotionProvider>
+          <Site />
+        </PublicMotionProvider>
+      </Router>
+    </AuthProvider>
   );
-  return <AuthProvider><Router><Site /></Router></AuthProvider>;
 }
