@@ -6,6 +6,7 @@ const pages = {
     title: "Consent comes first.",
     intro: "The proposed consultation workflow begins with the patient’s permission and gives the doctor control over what reaches the patient account.",
     sections: [
+      ["Scheduling and access", "The planned appointment workflow reuses existing patient profiles. Clinic teams should only access scheduling and medical information appropriate to their role. Recording consent remains a separate choice at the consultation."],
       ["Before recording", "Confirm consent for the consultation before capture starts. If the patient declines, continue the visit without recording."],
       ["During clinical review", "The V1 design keeps audio, transcripts, and AI drafts within authorized clinical workflows. The doctor reviews the draft before approving a prescription."],
       ["After approval", "The patient account receives the approved prescription. Raw audio, transcripts, and working drafts stay on the clinical side."],
@@ -15,8 +16,9 @@ const pages = {
   technology: {
     label: "Technology",
     title: "How the visit becomes a record.",
-    intro: "The planned V1 architecture connects consented audio capture, speech processing, clinical review, and patient access.",
+    intro: "The planned V1 design adds appointment scheduling, doctor calendars, availability, and queue tracking to NSENSE’s patient profiles, EMR, consented capture, clinical review, and patient access.",
     sections: [
+      ["Appointments and patient context", "Optional appointments reference existing patient and doctor profiles, check availability, and track visit status. Doctors can also start a consultation directly from the patient profile. Medical history and EMR remain within NSENSE."],
       ["Capture and transcription", "A recording client captures audio after consent. Speech recognition turns the audio into text, and speaker diarization groups the conversation by speaker."],
       ["Clinical workspace", "A drafting service organizes the transcript. The doctor can verify the transcript and edit the draft before making a prescribing decision."],
       ["Account delivery", "The planned release step links the approved prescription to the correct patient account and records the approval and release events."],
@@ -26,8 +28,9 @@ const pages = {
   documentation: {
     label: "Documentation",
     title: "Run a sample consultation.",
-    intro: "Use the sample visit to explore the proposed V1 workflow with fictional data.",
+    intro: "Use the sample schedule and consultation to explore the planned V1 workflow with fictional data.",
     sections: [
+      ["Plan a sample appointment", "Choose an available time for an existing sample patient. Booked times and breaks cannot be selected. Explore the queue, change an appointment status, and reset the sample to start again."],
       ["Start the visit", "Confirm sample consent, start the simulated recording, then end it to reveal the doctor and patient transcript."],
       ["Review the output", "Open the prewritten clinical draft and make edits before approving the prescription placeholder."],
       ["Check delivery", "Release the approved placeholder to the sample account. Use Start over to clear the interaction and run it again."],
@@ -46,8 +49,8 @@ const pages = {
   about: {
     label: "About NSENSE",
     title: "Built around the visit.",
-    intro: "NSENSE is building tools that help doctors stay with the patient during the conversation and give patients a clear place to find approved prescriptions afterward.",
-    sections: [["Our V1 focus", "Consented recording, a speaker-labeled transcript, a reviewable clinical draft, patient access to doctor-approved prescriptions, and planned WhatsApp reminders for medicines and follow-up visits."]],
+    intro: "NSENSE is building a doctor–patient consultation platform with integrated scheduling and clinical tools. Appointments, doctor availability, patient profiles and EMR support the visit; approved records and opted-in reminders support what follows.",
+    sections: [["Our V1 focus", "Planned appointment scheduling, doctor calendars and availability, appointment status tracking and daily queues, existing patient profiles and EMR, consented recording, speaker-labeled transcripts, reviewable AI drafts, doctor-approved prescriptions, patient accounts, follow-up management, communication, and opted-in WhatsApp reminders. Appointments are optional; there is no separate patient registration module."]],
   },
   compliance: {
     label: "Compliance center",
