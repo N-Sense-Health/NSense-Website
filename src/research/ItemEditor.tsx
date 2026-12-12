@@ -81,7 +81,11 @@ export default function ItemEditor({
         <div>
           <p className="r-eyebrow">{item.kind}</p>
           <h2 id="item-editor-title">
-            {item.title ? "Explore & refine" : "Make room for something new"}
+            {item.title
+              ? editable
+                ? "Edit " + item.kind
+                : item.kind[0].toUpperCase() + item.kind.slice(1) + " details"
+              : "New " + item.kind}
           </h2>
         </div>
         <button

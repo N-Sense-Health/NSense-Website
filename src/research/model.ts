@@ -74,6 +74,11 @@ export function newItem(
 }
 
 export function demoItems(): ResearchItem[] {
+  const sampleDue = (offset: number) => {
+    const day = new Date();
+    day.setDate(day.getDate() + offset);
+    return `${day.getFullYear()}-${String(day.getMonth() + 1).padStart(2, "0")}-${String(day.getDate()).padStart(2, "0")}`;
+  };
   const project = {
     ...newItem("project", "preview"),
     id: "consultation",
@@ -93,6 +98,7 @@ export function demoItems(): ResearchItem[] {
     {
       ...newItem("task", "preview", project.id),
       id: "consent",
+      due: sampleDue(0),
       title: "Map recording consent",
       description:
         "Document what the patient sees and how a declined recording is handled.",
@@ -102,6 +108,7 @@ export function demoItems(): ResearchItem[] {
     {
       ...newItem("task", "preview", project.id),
       id: "review",
+      due: sampleDue(1),
       title: "Explore the doctor review flow",
       description: "Keep the original transcript accessible during editing.",
       status: "In review",
@@ -109,6 +116,7 @@ export function demoItems(): ResearchItem[] {
     {
       ...newItem("task", "preview", project.id),
       id: "delivery",
+      due: sampleDue(3),
       title: "Define prescription delivery",
       description: "Specify the release event and patient account view.",
       status: "Backlog",
