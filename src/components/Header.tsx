@@ -54,10 +54,10 @@ export default function Header() {
             }
           }}
         >
-          <NavLink to="/platform">Consultation</NavLink>
+          <NavLink to="/patients">For patients</NavLink>
+          <NavLink to="/platform">For clinics</NavLink>
           <NavLink to="/features">Feature plan</NavLink>
           <NavLink to="/security">Privacy & consent</NavLink>
-          <NavLink to="/research">Research</NavLink>
           <MotionPreference />
           {!loading &&
             (user ? (

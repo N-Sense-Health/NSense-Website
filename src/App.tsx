@@ -1,3 +1,4 @@
+import Patients from "./pages/Patients";
 import { PublicMotionProvider } from "./context/PublicMotion";
 /** @license SPDX-License-Identifier: Apache-2.0 */
 
@@ -40,6 +41,7 @@ function Site() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/platform" element={<Platform />} />
+            <Route path="/patients" element={<Patients />} />
             <Route path="/features" element={<FeatureScope full />} />
             <Route
               path="/technology"

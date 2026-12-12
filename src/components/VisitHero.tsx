@@ -8,6 +8,8 @@ import BrandCurrent from "./BrandCurrent";
 export default function VisitHero() {
   const target = useRef<HTMLElement>(null);
   const [paused, setPaused] = useState(false);
+  const [audience, setAudience] = useState<"patients" | "clinics">("patients");
+  const patient = audience === "patients";
   const reduced = usePublicMotion();
   const { scrollYProgress } = useScroll({
     target,
@@ -25,27 +27,56 @@ export default function VisitHero() {
       <div className="vh-grid wrap">
         <div className="vh-copy">
           <p className="eyebrow">
-            <span /> NSENSE / Doctor–patient consultations
+            <span /> NSENSE / For patients and clinics
           </p>
-          <h1 id="visit-hero-title">
-            <span>Your next</span>
-            <span>patient.</span>
-            <span className="vh-outline">Your full</span>
+          <div
+            className="audience-switch"
+            role="group"
+            aria-label="Choose your NSENSE perspective"
+          >
+            <button
+              type="button"
+              aria-pressed={patient}
+              onClick={() => setAudience("patients")}
+            >
+              For patients
+            </button>
+            <button
+              type="button"
+              aria-pressed={!patient}
+              onClick={() => setAudience("clinics")}
+            >
+              For clinics
+            </button>
+          </div>
+          <h1 id="visit-hero-title" key={audience}>
+            <span>{patient ? "Your visit." : "Your next"}</span>
+            <span>{patient ? "Your plan." : "patient."}</span>
+            <span className="vh-outline">Your {patient ? "next" : "full"}</span>
             <span className="vh-last">
-              attention<span className="vh-period">.</span>
+              {patient ? "step" : "attention"}
+              <span className="vh-period">.</span>
             </span>
           </h1>
           <p className="vh-description">
-            A platform in development for the whole visit. From the day’s
-            appointments to a conversation, a doctor-approved plan, and the
-            patient’s next step.
+            {patient
+              ? "Care doesn’t end at the clinic door. NSENSE is building a place for your doctor-approved prescription, visit records, and optional WhatsApp reminders."
+              : "A platform in development for the whole visit. From the day’s appointments to a conversation, a doctor-approved plan, and the patient’s next step."}
           </p>
           <div className="actions">
-            <a className="button button-primary" href="#clinic-day">
-              Explore a clinic day <ArrowDown size={16} />
+            <a
+              className="button button-primary"
+              href={patient ? "#for-patients" : "#clinic-day"}
+            >
+              {patient ? "Explore your side of care" : "Explore a clinic day"}
+              <ArrowDown size={16} aria-hidden="true" />
             </a>
-            <Link className="vh-contact" to="/contact">
-              Talk to us <ArrowUpRight size={16} />
+            <Link
+              className="vh-contact"
+              to={patient ? "/patients" : "/contact"}
+            >
+              {patient ? "For patients" : "Talk to us"}
+              <ArrowUpRight size={16} aria-hidden="true" />
             </Link>
           </div>
         </div>
@@ -77,7 +108,7 @@ export default function VisitHero() {
         </motion.div>
       </div>
       <div className="vh-baseline wrap">
-        <span>Built around the conversation.</span>
+        <span>For the people on both sides of the visit.</span>
         <span>Appointments are optional. Recording needs consent.</span>
         <a href="#product-scope">
           Explore the planned scope <ArrowDown size={13} />
