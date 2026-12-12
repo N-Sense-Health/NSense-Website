@@ -2,11 +2,16 @@ import { Link } from "react-router-dom";
 import { AudioLines, ClipboardCheck, LockKeyhole, MessageSquareText, UserRound, ChevronDown, ArrowUpRight } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { useState } from "react";
-import { OpeningConversation, VisitStory, AttentionSection } from "../components/VisitExperience";
+import { VisitStory } from "../components/VisitExperience";
+import VisitHero from "../components/VisitHero";
+import VisitConnection from "../components/VisitConnection";
+import ClinicDay from "../components/ClinicDay";
+import FeatureScope from "../components/FeatureScope";
 import ConsultationDemo from "../components/ConsultationDemo";
 import { AftercareMotion } from "../components/ConsultationMotion";
 
 const workflow = [
+  { title: "Plan the visit", description: "Planned appointment scheduling, doctor availability, and a daily queue connect to existing patient profiles and EMR. Scheduling is optional.", icon: UserRound },
   { title: "Record with consent", description: "Confirm the patient’s consent before starting the visit recording.", icon: AudioLines },
   { title: "Separate the speakers", description: "Follow the conversation in a transcript that labels the doctor and patient.", icon: MessageSquareText },
   { title: "Prepare a clinical draft", description: "AI organizes the conversation into a note the doctor can review and edit.", icon: ClipboardCheck },
@@ -21,7 +26,7 @@ export function Workflow() {
       <div>
         <p className="eyebrow">The consultation workflow</p>
         <h2 id="workflow-heading">From consent<br />to patient access.</h2>
-        <p className="section-intro">The V1 workflow follows an outpatient visit from the first conversation through prescription delivery, with WhatsApp reminders planned for medicines and follow-up visits.</p>
+        <p className="section-intro">The planned V1 workflow connects appointment scheduling, existing patient profiles and EMR, consented consultations, reviewed prescriptions, patient records, and opted-in reminders.</p>
       </div>
       <ol className="workflow-list">
         {workflow.map(({ title, description, icon: Icon }) => (
@@ -37,8 +42,9 @@ export default function Home() {
 
   return (
     <>
-      <OpeningConversation />
-      <AttentionSection />
+      <VisitHero />
+      <VisitConnection />
+      <ClinicDay />
       <VisitStory />
       <section className="sample-section" id="sample-visit" tabIndex={-1} aria-labelledby="sample-heading">
         <div className="wrap sample-grid">
@@ -53,6 +59,7 @@ export default function Home() {
       </section>
 
       <AftercareMotion />
+      <FeatureScope />
       <ClinicBrief />
       <motion.section
         className="trust-section"
@@ -95,7 +102,7 @@ export default function Home() {
         </div>
       </section>
       <section className="wrap clinic-section closing-section">
-        <div><p className="eyebrow">For clinics and partners</p><h2>How would this fit your clinic?</h2><p className="section-intro">Tell us how you document visits and share prescriptions today, or ask about consent and institutional review.</p></div>
+        <div><p className="eyebrow">For clinics and partners</p><h2>What does your<br />clinic day need?</h2><p className="section-intro">Tell us how you organize appointments, document consultations, and keep patients informed. Help shape what comes next.</p></div>
         <Link className="button button-dark" to="/contact">Contact NSENSE</Link>
       </section>
     </>
@@ -103,6 +110,8 @@ export default function Home() {
 }
 
 const designQuestions = [
+  ["A patient walks in", "Does every visit need an appointment?", "No. Appointments are optional. The planned NSENSE workflow lets the doctor start a consultation directly from an existing patient profile, with medical history and records in context.", "Scheduling supports the consultation; it is not a gate to care."],
+  ["Two visits need the same time", "Is the doctor available?", "The planned scheduling flow checks doctor working hours, breaks, unavailable periods, and existing appointments before confirming a slot. The clinic-day illustration lets you explore that boundary.", "An occupied or unavailable slot cannot be selected in the sample schedule."],
   ["A patient declines recording", "What happens to the appointment?", "The appointment continues. Recording depends on consent, so the doctor can carry on with the clinic’s usual documentation process.", "Consent is a choice the patient makes at the visit."],
   ["The transcript mixes up speakers", "Who actually said that?", "A statement attributed to the doctor can mean something entirely different when it came from the patient. In the proposed workflow, the doctor checks the conversation and corrects the draft before approving any prescription.", "Speaker labels help navigation. Clinical interpretation still belongs to the doctor."],
   ["Connectivity drops mid-visit", "What needs to survive an interruption?", "The V1 architecture calls for a local capture buffer and an upload queue. A clinic evaluation would need to test recovery after disconnects, including whether a retry duplicates or loses part of a visit.", "Reliable recovery is a design goal to verify during evaluation."],
@@ -117,7 +126,7 @@ function ClinicBrief() {
       <div className="wrap">
         <p className="eyebrow">Inside the clinic</p>
         <h2 id="brief-title">When a visit takes a turn.</h2>
-        <p className="section-intro">Explore four situations that shape how we’re designing NSENSE for outpatient care.</p>
+        <p className="section-intro">Explore the situations shaping how we’re designing NSENSE for outpatient care.</p>
         <div className="brief-layout">
           <div className="brief-options" role="group" aria-label="Choose a clinic situation">
             {designQuestions.map(([label], i) => <button type="button" key={label} aria-pressed={index === i} onClick={() => setIndex(i)}>{label}<ArrowUpRight aria-hidden="true" size={18}/></button>)}

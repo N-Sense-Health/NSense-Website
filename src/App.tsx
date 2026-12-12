@@ -6,6 +6,7 @@ import { AuthProvider } from "./context/AuthContext";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import Home from "./pages/Home";
+import FeatureScope from "./components/FeatureScope";
 import Platform from "./pages/Platform";
 import ProductInfo, { Contact } from "./pages/ProductInfo";
 import Login from "./pages/Login";
@@ -30,6 +31,7 @@ function Site() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/platform" element={<Platform />} />
+          <Route path="/features" element={<FeatureScope full />} />
           <Route path="/technology" element={<ProductInfo page="technology" />} />
           <Route path="/security" element={<ProductInfo page="security" />} />
           <Route path="/documentation" element={<ProductInfo page="documentation" />} />

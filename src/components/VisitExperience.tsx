@@ -52,11 +52,11 @@ export function VisitStory() {
 
   return (
     <section className="visit-story wrap" id="visit-story" ref={target} aria-labelledby="story-title">
-      <div className="story-introduction"><p className="eyebrow">The proposed V1 journey</p><h2 id="story-title">Follow a visit<br />all the way through.</h2><p className="section-intro">Scroll through the consultation. The illustration follows each part of the proposed workflow with fictional data.</p></div>
+      <div className="story-introduction"><p className="eyebrow">02 / During the visit · Planned V1</p><h2 id="story-title">Follow a visit<br />all the way through.</h2><p className="section-intro">Scroll through the consultation. The illustration follows consent, speaker attribution, doctor review, and patient delivery with fictional data.</p></div>
       <div className="story-layout">
         <div className="story-visual"><ConsultationMotion sceneIndex={chapter} /><a className="text-link" href="#sample-visit">Try the interactive walkthrough</a></div>
         <div className="story-chapters">
-          {chapters.map(({ label, title, body, note }, i) => <motion.article key={label} className="story-chapter" data-current={chapter === i} initial={reduced ? false : { opacity: 0.45 }} whileInView={{ opacity: 1 }} viewport={{ amount: 0.55 }}><p className="eyebrow">{label}</p><h3>{title}</h3><p>{body}</p><span className="chapter-note">{note}</span><div className="mobile-chapter-scene"><ConsultationMotion sceneIndex={i} /></div></motion.article>)}
+          {chapters.map(({ label, title, body, note }, i) => <motion.article key={label} className="story-chapter" data-current={chapter === i} initial={reduced ? false : { opacity: 0.45 }} whileInView={{ opacity: 1 }} viewport={{ amount: 0.55 }}><p className="eyebrow"><span className="story-chapter-number">0{i + 1}</span>{label}</p><h3>{title}</h3><p>{body}</p><span className="chapter-note">{note}</span><div className="mobile-chapter-scene"><ConsultationMotion sceneIndex={i} /></div></motion.article>)}
         </div>
       </div>
     </section>

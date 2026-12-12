@@ -7,6 +7,7 @@ export default function Footer() {
       <div className="wrap footer-inner">
         <div><Brand /><p>Built around the doctor–patient conversation.</p></div>
         <nav aria-label="Product information">
+          <Link to="/features">Planned features</Link>
           <Link to="/documentation">Documentation</Link>
           <Link to="/technology">Technology</Link>
           <Link to="/about">About</Link>

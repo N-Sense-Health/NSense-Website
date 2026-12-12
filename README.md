@@ -8,11 +8,15 @@
   <a href="mailto:contact@nsense.co.in">Get in touch</a>
 </p>
 
-NSENSE is building a consultation workspace for Indian outpatient clinics. It brings consented recording, speaker-labeled transcripts, editable clinical drafts, and doctor-approved prescriptions into the same visit. Patients receive the released prescription in their account.
+NSENSE is building a consultation workspace for Indian outpatient clinics. It brings consented recording, speaker-labeled transcripts, editable clinical drafts, and doctor-approved prescriptions into the same visit. Patients receive the released prescription in their account. Planned scheduling, doctor calendars and availability, appointment statuses, and daily queues connect to existing patient profiles and EMR. Appointments are optional. NSENSE retains its consultation focus; there is no separate patient registration module.
 
 <p align="center">
   <img src="docs/brand/consultation-flow.svg" width="1200" alt="The proposed workflow moves from patient consent to speaker transcript, clinical draft, doctor approval, and patient access." />
 </p>
+
+## Explore the planned product scope
+
+The public [feature plan](https://nsense.co.in/features) groups NSENSE’s planned capabilities before, during, and after a visit. Scheduling, availability, queues, profiles and EMR, consultation intelligence, prescribing review, patient access, follow-ups, communication, and WhatsApp reminders remain in development. The clinic-day and consultation demonstrations use fictional browser data.
 
 ## Step inside a consultation
 

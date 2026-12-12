@@ -32,6 +32,7 @@ export default function Header() {
         </button>
         <nav id="primary-nav" className={open ? "navigation is-open" : "navigation"} aria-label="Main">
           <NavLink to="/platform">Consultation</NavLink>
+          <NavLink to="/features">Feature plan</NavLink>
           <NavLink to="/security">Privacy & consent</NavLink>
           <NavLink to="/research">Research</NavLink>
           {!loading && (user ? <button className="button button-outline" type="button" onClick={handleSignOut}>Sign out</button> : <Link className="button button-outline" to="/login">Sign in</Link>)}
