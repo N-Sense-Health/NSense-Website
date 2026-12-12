@@ -1,7 +1,8 @@
+import { usePublicMotion } from "../context/PublicMotion";
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowDownRight, ArrowUpRight, Search } from "lucide-react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import {
   productFeatures,
   phaseLabels,
@@ -11,7 +12,7 @@ import {
 export default function FeatureScope({ full = false }: { full?: boolean }) {
   const [phase, setPhase] = useState<"all" | VisitPhase>("all");
   const [query, setQuery] = useState("");
-  const reduced = useReducedMotion();
+  const reduced = usePublicMotion();
   const filtered = useMemo(
     () =>
       productFeatures.filter(
@@ -83,6 +84,11 @@ export default function FeatureScope({ full = false }: { full?: boolean }) {
             </label>
           )}
         </div>
+        <p className="scope-results" role="status" aria-live="polite">
+          {filtered.length} planned{" "}
+          {filtered.length === 1 ? "feature" : "features"}
+          {phase !== "all" ? ` · ${phaseLabels[phase]}` : " · The whole visit"}
+        </p>
         <div className="scope-list">
           <AnimatePresence mode="popLayout" initial={false}>
             {filtered.map((feature) => (
@@ -106,7 +112,7 @@ export default function FeatureScope({ full = false }: { full?: boolean }) {
             ))}
           </AnimatePresence>
           {!filtered.length && (
-            <p className="scope-empty" role="status">
+            <p className="scope-empty">
               No features match. Try another term or phase.
             </p>
           )}

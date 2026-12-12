@@ -1,5 +1,6 @@
+import { usePublicMotion } from "../context/PublicMotion";
 import { useEffect, useRef } from "react";
-import { useInView, useReducedMotion } from "motion/react";
+import { useInView } from "motion/react";
 
 // Samples the same outline used by Brand.tsx. No external artwork or WebGL dependency.
 const polygon = [
@@ -36,7 +37,7 @@ for (let y = 0; y <= 38; y += 0.85)
 export default function BrandCurrent({ paused }: { paused: boolean }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const visible = useInView(canvas, { amount: 0.05 });
-  const reduced = useReducedMotion();
+  const reduced = usePublicMotion();
   const pointer = useRef({ x: -1000, y: -1000 });
   useEffect(() => {
     const el = canvas.current;

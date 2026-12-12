@@ -1,18 +1,14 @@
+import { usePublicMotion } from "../context/PublicMotion";
 import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowDown, ArrowUpRight, Pause, Play } from "lucide-react";
-import {
-  motion,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-} from "motion/react";
+import { motion, useScroll, useTransform } from "motion/react";
 import BrandCurrent from "./BrandCurrent";
 
 export default function VisitHero() {
   const target = useRef<HTMLElement>(null);
   const [paused, setPaused] = useState(false);
-  const reduced = useReducedMotion();
+  const reduced = usePublicMotion();
   const { scrollYProgress } = useScroll({
     target,
     offset: ["start start", "end start"],

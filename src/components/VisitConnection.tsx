@@ -1,3 +1,4 @@
+import { usePublicMotion } from "../context/PublicMotion";
 import { useRef } from "react";
 import {
   CalendarDays,
@@ -10,7 +11,6 @@ import {
   motion,
   useMotionValue,
   useMotionValueEvent,
-  useReducedMotion,
   useScroll,
   useTransform,
 } from "motion/react";
@@ -44,7 +44,7 @@ const d = "M150 150 C280 150 285 50 450 50 S620 250 750 250 S930 150 1050 150";
 export default function VisitConnection() {
   const section = useRef<HTMLElement>(null),
     path = useRef<SVGPathElement>(null);
-  const reduced = useReducedMotion();
+  const reduced = usePublicMotion();
   const { scrollYProgress } = useScroll({
     target: section,
     offset: ["start .85", "end .25"],

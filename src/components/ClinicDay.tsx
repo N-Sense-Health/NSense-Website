@@ -1,5 +1,6 @@
+import { usePublicMotion } from "../context/PublicMotion";
 import { useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -43,7 +44,7 @@ export default function ClinicDay() {
   const [patient, setPatient] = useState("Alex Morgan");
   const [breakOn, setBreakOn] = useState(true);
   const [message, setMessage] = useState("");
-  const reduced = useReducedMotion();
+  const reduced = usePublicMotion();
   const occupied = (time: string) =>
     appointments.some(
       (item) => item.time === time && item.status !== "Cancelled",
