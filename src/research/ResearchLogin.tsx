@@ -5,9 +5,8 @@ import {
   sendPasswordResetEmail,
   signInWithEmailAndPassword,
 } from "firebase/auth";
-import { ArrowUpRight, FlaskConical, LockKeyhole } from "lucide-react";
+import { ArrowUpRight, LockKeyhole } from "lucide-react";
 import { researchAuth, researchConfigured } from "./cloud";
-import IdeaOrbit from "./IdeaOrbit";
 
 export default function ResearchLogin({
   onPreview,
@@ -58,24 +57,24 @@ export default function ResearchLogin({
       </a>
       <div className="r-login-layout">
         <section className="r-login-story">
-          <p className="r-eyebrow">
-            <FlaskConical size={16} /> A space for the work in progress
-          </p>
-          <h1>
-            Give the next
-            <br />
-            idea <em>some room.</em>
-          </h1>
-          <p>
-            Connect early thinking to the work that moves it forward. Projects,
-            a team board, and a place to map the questions worth exploring.
-          </p>
-          <div className="r-login-constellation">
-            <IdeaOrbit />
-            <span className="r-login-caption">
-              A question. A connection. A next step.
-            </span>
+          <div className="wb-login-label">
+            <span>NSENSE RESEARCH</span>
+            <span>PRIVATE WORKSPACE ↗</span>
           </div>
+          <h1>
+            Projects.
+            <br />
+            Ideas.
+            <br />
+            <span>Progress.</span>
+          </h1>
+          <p>The shared workspace for the people building NSENSE.</p>
+          <div className="wb-login-index">
+            <span>01 / Plan the work</span>
+            <span>02 / Map the questions</span>
+            <span>03 / Keep it moving</span>
+          </div>
+          <img className="wb-login-mark" src="/nsense.svg" alt="" />
         </section>
         <section
           key={mode}
@@ -87,7 +86,7 @@ export default function ResearchLogin({
           </span>
           <h2 id="research-login-title">
             {mode === "login"
-              ? "Welcome to the lab."
+              ? "Sign in to Research."
               : mode === "create"
                 ? "Set up your account."
                 : "Reset your password."}

@@ -16,8 +16,7 @@ import {
   LayoutGrid,
   Lightbulb,
   Minus,
-  ArrowRight,
-  Sparkles,
+  LayoutList,
   LogOut,
   Plus,
   Search,
@@ -38,9 +37,9 @@ import {
 import { useWorkspace } from "./useWorkspace";
 import ResearchLogin from "./ResearchLogin";
 import ItemEditor from "./ItemEditor";
-import IdeaOrbit from "./IdeaOrbit";
+import WorkbenchOverview from "./WorkbenchOverview";
 import "./research.css";
-import "./studio.css";
+import "./workbench.css";
 
 type View = "Overview" | "Task board" | "Ideas canvas" | "Projects" | "People";
 const navigation = [
@@ -79,6 +78,8 @@ export default function ResearchApp() {
   const [includeArchived, setIncludeArchived] = useState(false);
   const [editing, setEditing] = useState<ResearchItem | null>(null);
   const [canvasZoom, setCanvasZoom] = useState(1);
+  const [selectedIdea, setSelectedIdea] = useState<string | null>(null);
+  const [taskView, setTaskView] = useState<"board" | "list">("board");
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
   const workspace = useWorkspace(
@@ -321,11 +322,11 @@ export default function ResearchApp() {
     );
 
   const viewDescription = {
-    Overview: "A little perspective on what’s moving.",
-    "Task board": "Turn the next step into something you can finish.",
-    "Ideas canvas": "A place for the questions before they become tasks.",
-    Projects: "Give each line of enquiry a home.",
-    People: "Good work has good company.",
+    Overview: "Projects, open questions, and work that needs attention.",
+    "Task board": "Track work from backlog to review and completion.",
+    "Ideas canvas": "Keep open questions and early thinking together.",
+    Projects: "Plan and review each line of research.",
+    People: "Manage your team and workspace access.",
   }[view];
 
   return (
@@ -333,66 +334,6 @@ export default function ResearchApp() {
       <a className="r-skip" href="#research-content">
         Skip to workspace
       </a>
-      <aside className="r-sidebar">
-        <a className="r-wordmark" href="https://nsense.co.in">
-          <img src="/nsense.svg" alt="" /> NSENSE
-        </a>
-        <div className="r-space-name">
-          <span>
-            <FlaskConical size={19} />
-          </span>
-          <div>
-            <strong>Research lab</strong>
-            <small>NSENSE workspace</small>
-          </div>
-        </div>
-        <nav aria-label="Workspace">
-          {navigation.map(({ name, icon: Icon }) => (
-            <button
-              key={name}
-              className={view === name ? "is-active" : ""}
-              onClick={() => {
-                setView(name);
-                setNotice("");
-              }}
-              aria-current={view === name ? "page" : undefined}
-            >
-              <Icon size={18} />
-              {name}
-              {name === "Ideas canvas" && (
-                <small>
-                  {active.filter((item) => item.kind === "idea").length}
-                </small>
-              )}
-            </button>
-          ))}
-        </nav>
-        <div className="r-sidebar-bottom">
-          <p>
-            From a question
-            <br />
-            to the next thing.
-          </p>
-          <a
-            href="https://nsense.co.in/research"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Public research page <ArrowUpRight size={15} />
-          </a>
-          <button onClick={leave}>
-            <LogOut size={17} />
-            {preview ? "Leave sample" : "Sign out"}
-          </button>
-          <div className="r-person">
-            <span>{(self.name || self.email).slice(0, 1).toUpperCase()}</span>
-            <div>
-              <strong>{self.name || self.email.split("@")[0]}</strong>
-              <small>{self.role}</small>
-            </div>
-          </div>
-        </div>
-      </aside>
       <div className="r-main">
         {preview && (
           <div className="r-sample-banner">
@@ -401,26 +342,76 @@ export default function ResearchApp() {
           </div>
         )}
         <header className="r-topbar">
-          <span>
-            Research lab <span className="r-slash">/</span> {view}
+          <a className="r-wordmark" href="https://nsense.co.in">
+            <img src="/nsense.svg" alt="" />
+            <span>NSENSE</span>
+          </a>
+          <span className="wb-breadcrumb">
+            <span>/</span> Research workspace
           </span>
-          <div>
+          <div className="wb-header-actions">
             <span className="r-connection">
               {preview
-                ? "Local preview"
+                ? "Sample"
                 : workspace.connected
                   ? "Connected"
                   : "Connecting…"}
             </span>
             <button
+              className="wb-team"
+              onClick={() => setView("People")}
+              aria-label="Manage workspace people"
+            >
+              <span>{self.name.slice(0, 1) || self.email.slice(0, 1)}</span>
+              {workspace.members.length}{" "}
+              {workspace.members.length === 1 ? "member" : "members"}
+            </button>
+            <button
               className="r-icon-button"
               onClick={download}
               aria-label="Export workspace"
+              title="Export workspace"
             >
               <Download size={17} />
             </button>
+            <button
+              className="r-icon-button"
+              onClick={leave}
+              aria-label={preview ? "Leave sample" : "Sign out"}
+              title={preview ? "Leave sample" : "Sign out"}
+            >
+              <LogOut size={17} />
+            </button>
           </div>
         </header>
+        <nav className="wb-tabs" aria-label="Workspace">
+          {navigation.map(({ name, icon: Icon }) => (
+            <button
+              key={name}
+              onClick={() => {
+                setView(name);
+                setNotice("");
+              }}
+              className={view === name ? "is-active" : ""}
+              aria-current={view === name ? "page" : undefined}
+            >
+              <Icon size={16} />
+              <span>{name}</span>
+              {name === "Ideas canvas" && (
+                <small>
+                  {active.filter((item) => item.kind === "idea").length}
+                </small>
+              )}
+            </button>
+          ))}
+          <a
+            href="https://nsense.co.in/research"
+            target="_blank"
+            rel="noreferrer"
+          >
+            About NSENSE <ArrowUpRight size={14} />
+          </a>
+        </nav>
         <main
           id="research-content"
           className="r-content"
@@ -429,10 +420,8 @@ export default function ResearchApp() {
         >
           <div className="r-page-title">
             <div>
-              <p className="r-eyebrow">NSENSE Research</p>
-              <h1>
-                {view === "Overview" ? "Your research, in motion." : view}
-              </h1>
+              <p className="r-eyebrow">NSENSE / RESEARCH</p>
+              <h1>{view === "Overview" ? "Workspace overview" : view}</h1>
               <p>{viewDescription}</p>
             </div>
             {editable && view !== "People" && (
@@ -507,114 +496,93 @@ export default function ResearchApp() {
             </div>
           )}
           {view === "Overview" && (
-            <>
-              <section
-                className="r-studio-welcome"
-                aria-label="Research studio"
+            <WorkbenchOverview
+              items={filtered}
+              projectTasks={active.filter(
+                (item) => item.kind === "task" && !item.archived,
+              )}
+              projects={projects.filter(
+                (project) => !projectId || project.id === projectId,
+              )}
+              members={workspace.members}
+              editable={editable}
+              onOpen={setEditing}
+              onCreate={create}
+              onView={setView}
+            />
+          )}
+          {view === "Task board" && (
+            <div className="wb-board-options">
+              <span>
+                {tasks.length} {tasks.length === 1 ? "task" : "tasks"} in this
+                view
+              </span>
+              <div
+                className="wb-view-switch"
+                role="group"
+                aria-label="Task presentation"
               >
-                <div className="r-welcome-copy">
-                  <span className="r-studio-label">
-                    <span /> THE NSENSE WORKBENCH
-                  </span>
-                  <h2>
-                    A little curiosity.
-                    <br />A lot of <em>possibility.</em>
-                  </h2>
-                  <p>
-                    Connect the questions worth asking to the work that moves
-                    care forward.
-                  </p>
-                  <div className="r-welcome-actions">
-                    <button
-                      className="r-button r-primary"
-                      onClick={() => setView("Task board")}
-                    >
-                      Open task board <ArrowRight size={16} />
-                    </button>
-                    {editable && (
-                      <button
-                        className="r-welcome-capture"
-                        onClick={() => create("idea")}
-                      >
-                        <Plus size={16} /> Capture a thought
-                      </button>
-                    )}
-                  </div>
-                </div>
-                <IdeaOrbit
-                  onIdeas={() => setView("Ideas canvas")}
-                  onWork={() => setView("Task board")}
-                  onProjects={() => setView("Projects")}
-                />
-              </section>
-              <div className="r-stats">
-                <article>
-                  <span>Active projects</span>
-                  <strong>{projects.length}</strong>
-                  <small>Lines of enquiry</small>
-                </article>
-                <article>
-                  <span>In progress</span>
-                  <strong>
-                    {
-                      tasks.filter((task) => task.status === "In progress")
-                        .length
-                    }
-                  </strong>
-                  <small>Tasks moving forward</small>
-                </article>
-                <article>
-                  <span>Ideas captured</span>
-                  <strong>{ideas.length}</strong>
-                  <small>Space to explore</small>
-                </article>
-                <article className="r-stat-citron">
-                  <span>Tasks completed</span>
-                  <strong>
-                    {completion(tasks)}
-                    <em>%</em>
-                  </strong>
-                  <progress
-                    max={100}
-                    value={completion(tasks)}
-                    aria-label="Task completion"
-                  />
-                </article>
+                <button
+                  aria-pressed={taskView === "board"}
+                  onClick={() => setTaskView("board")}
+                >
+                  <LayoutGrid size={15} /> Board
+                </button>
+                <button
+                  aria-pressed={taskView === "list"}
+                  onClick={() => setTaskView("list")}
+                >
+                  <LayoutList size={15} /> List
+                </button>
               </div>
-              <section className="r-next-up" aria-label="Next up">
-                <div className="r-section-heading">
-                  <h2>
-                    <Sparkles size={17} /> Next up
-                  </h2>
-                  <span>Small steps. Real momentum.</span>
-                </div>
-                <div className="r-focus-list">
-                  {tasks
-                    .filter((task) => task.status !== "Done" && !task.archived)
-                    .sort((a, b) => {
-                      const rank = { High: 0, Medium: 1, Low: 2 };
-                      return (
-                        rank[a.priority] - rank[b.priority] ||
-                        (a.due || "9999").localeCompare(b.due || "9999") ||
-                        b.updatedAt - a.updatedAt
-                      );
-                    })
-                    .slice(0, 3)
-                    .map((task, index) => (
-                      <button
-                        key={task.id}
-                        className="r-focus-task"
-                        onClick={() => setEditing(task)}
-                      >
-                        <span className="r-focus-number">0{index + 1}</span>
-                        <span>
-                          <strong>{task.title}</strong>
-                          <small>
-                            {projects.find(
-                              (project) => project.id === task.projectId,
-                            )?.title || "Independent task"}
-                          </small>
-                        </span>
+            </div>
+          )}
+          {view === "Task board" && taskView === "list" && (
+            <div
+              className="wb-task-table"
+              role="region"
+              aria-label="Task list"
+              tabIndex={0}
+            >
+              <table>
+                <thead>
+                  <tr>
+                    <th>Task</th>
+                    <th>Project</th>
+                    <th>Status</th>
+                    <th>Priority</th>
+                    <th>Assignee</th>
+                    <th>Due date</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {tasks.map((task) => (
+                    <tr key={task.id}>
+                      <td>
+                        <button onClick={() => setEditing(task)}>
+                          {task.title}
+                        </button>
+                      </td>
+                      <td>
+                        {projects.find(
+                          (project) => project.id === task.projectId,
+                        )?.title || "Independent"}
+                      </td>
+                      <td>
+                        <select
+                          aria-label={"Status for " + task.title}
+                          value={task.status}
+                          disabled={!editable || busy}
+                          onChange={(event) =>
+                            moveTask(task, event.target.value as Status)
+                          }
+                        >
+                          {statuses.map((status) => (
+                            <option key={status}>{status}</option>
+                          ))}
+                        </select>
+                      </td>
+                      <td>
                         <span
                           className={
                             "r-priority priority-" + task.priority.toLowerCase()
@@ -622,104 +590,27 @@ export default function ResearchApp() {
                         >
                           {task.priority}
                         </span>
-                        <ArrowUpRight size={18} />
-                      </button>
-                    ))}
-                  {!tasks.some(
-                    (task) => task.status !== "Done" && !task.archived,
-                  ) && (
-                    <div className="r-focus-empty">
-                      <span>↗</span>
-                      <p>
-                        A little room for your next move.
-                        <small>
-                          {editable
-                            ? "Create a task or turn an idea into one."
-                            : "New tasks will appear here as the team adds them."}
-                        </small>
-                      </p>
-                      {editable && (
-                        <button
-                          className="r-button r-secondary"
-                          onClick={() => create("task")}
-                        >
-                          Add a task <Plus size={16} />
-                        </button>
-                      )}
-                    </div>
-                  )}
-                </div>
-              </section>
-              <div className="r-overview-grid">
-                <section>
-                  <div className="r-section-heading">
-                    <h2>On the workbench</h2>
-                    <button
-                      className="r-text-button"
-                      onClick={() => setView("Projects")}
-                    >
-                      View projects
-                    </button>
-                  </div>
-                  <ProjectList
-                    projects={projects.filter(
-                      (project) => !projectId || project.id === projectId,
-                    )}
-                    tasks={tasks}
-                    onOpen={setEditing}
-                  />
-                </section>
-                <section className="r-latest-ideas">
-                  <div className="r-section-heading">
-                    <h2>Fresh thinking</h2>
-                    <Lightbulb size={19} />
-                  </div>
-                  {ideas.length ? (
-                    [...ideas]
-                      .sort((a, b) => b.updatedAt - a.updatedAt)
-                      .slice(0, 3)
-                      .map((idea) => (
-                        <button
-                          key={idea.id}
-                          className={"r-idea-peek note-" + idea.color}
-                          onClick={() => setEditing(idea)}
-                        >
-                          <span>{idea.title}</span>
-                          <p>{idea.description.slice(0, 115)}</p>
-                        </button>
-                      ))
-                  ) : (
-                    <p className="r-empty">
-                      Add your first idea to start a conversation.
-                    </p>
-                  )}
-                </section>
-              </div>
-              <section className="r-recent">
-                <div className="r-section-heading">
-                  <h2>Recently updated</h2>
-                </div>
-                {filtered.length ? (
-                  [...filtered]
-                    .sort((a, b) => b.updatedAt - a.updatedAt)
-                    .slice(0, 6)
-                    .map((item) => (
-                      <button key={item.id} onClick={() => setEditing(item)}>
-                        <span className="r-kind">{item.kind}</span>
-                        <strong>{item.title}</strong>
-                        <span>{item.status}</span>
-                        <time>{formatDate(item.updatedAt)}</time>
-                      </button>
-                    ))
-                ) : (
-                  <p className="r-empty">
-                    Your workspace is ready. Start with a project or an idea.
-                  </p>
-                )}
-              </section>
-            </>
+                      </td>
+                      <td>
+                        {workspace.members.find(
+                          (member) => member.email === task.assignee,
+                        )?.name ||
+                          task.assignee ||
+                          "Unassigned"}
+                      </td>
+                      <td>{task.due || "—"}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              {!tasks.length && (
+                <p className="wb-table-empty">
+                  No tasks match this view. Adjust the filters or add a task.
+                </p>
+              )}
+            </div>
           )}
-          {view === "Task board" && (
+          {view === "Task board" && taskView === "board" && (
             <div className="r-board">
               {statuses.map((status) => {
                 const column = tasks.filter((task) => task.status === status);
@@ -837,7 +728,7 @@ export default function ResearchApp() {
                 aria-label="Canvas zoom"
               >
                 <span>
-                  <Grip size={15} /> A little space to think freely.
+                  <Grip size={15} /> Ideas canvas
                 </span>
                 <div>
                   <button
@@ -879,7 +770,7 @@ export default function ResearchApp() {
                   style={{
                     width: 1200 * canvasZoom,
                     height:
-                      Math.max(760, ...ideas.map((idea) => idea.y + 270)) *
+                      Math.max(760, ...ideas.map((idea) => idea.y + 360)) *
                       canvasZoom,
                   }}
                 >
@@ -890,7 +781,7 @@ export default function ResearchApp() {
                     style={{
                       height: Math.max(
                         760,
-                        ...ideas.map((idea) => idea.y + 270),
+                        ...ideas.map((idea) => idea.y + 360),
                       ),
                       transform: `scale(${canvasZoom})`,
                     }}
@@ -899,7 +790,16 @@ export default function ResearchApp() {
                       <article
                         key={idea.id}
                         className={"r-sticky note-" + idea.color}
-                        style={{ left: idea.x, top: idea.y }}
+                        style={{
+                          left: idea.x,
+                          top: idea.y,
+                          zIndex: selectedIdea === idea.id ? 2 : 1,
+                        }}
+                        tabIndex={0}
+                        aria-label={"Idea: " + idea.title}
+                        onPointerDown={() => setSelectedIdea(idea.id)}
+                        onFocus={() => setSelectedIdea(idea.id)}
+                        data-selected={selectedIdea === idea.id}
                         draggable={editable && !busy}
                         onDragStart={(event) =>
                           event.dataTransfer.setData(
@@ -908,6 +808,58 @@ export default function ResearchApp() {
                           )
                         }
                       >
+                        {selectedIdea === idea.id && (
+                          <div
+                            className={
+                              "wb-note-tools" +
+                              (idea.y < 55 ? " tools-below" : "")
+                            }
+                            role="group"
+                            aria-label={"Actions for " + idea.title}
+                          >
+                            <button
+                              aria-label={"Open " + idea.title}
+                              title="Open note"
+                              onClick={() => setEditing(idea)}
+                            >
+                              <ArrowUpRight size={15} />
+                            </button>
+                            {editable && (
+                              <>
+                                <button
+                                  aria-label={"Make task from " + idea.title}
+                                  title="Create task"
+                                  onClick={() => createTaskFromIdea(idea)}
+                                >
+                                  <Plus size={15} />
+                                </button>
+                                <span className="wb-tools-divider" />
+                                {(
+                                  ["citron", "peach", "lilac", "white"] as const
+                                ).map((color) => (
+                                  <button
+                                    key={color}
+                                    className={"wb-note-swatch note-" + color}
+                                    disabled={busy}
+                                    aria-label={"Set " + color + " note"}
+                                    aria-pressed={idea.color === color}
+                                    title={color}
+                                    onClick={() =>
+                                      void perform(
+                                        () =>
+                                          workspace.saveItem(
+                                            { ...idea, color },
+                                            idea.version,
+                                          ),
+                                        "Note color updated.",
+                                      )
+                                    }
+                                  />
+                                ))}
+                              </>
+                            )}
+                          </div>
+                        )}
                         <div className="r-sticky-top">
                           <span>
                             {projects.find(
