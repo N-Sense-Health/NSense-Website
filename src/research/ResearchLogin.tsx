@@ -7,6 +7,7 @@ import {
 } from "firebase/auth";
 import { ArrowUpRight, FlaskConical, LockKeyhole } from "lucide-react";
 import { researchAuth, researchConfigured } from "./cloud";
+import IdeaOrbit from "./IdeaOrbit";
 
 export default function ResearchLogin({
   onPreview,
@@ -69,25 +70,15 @@ export default function ResearchLogin({
             Connect early thinking to the work that moves it forward. Projects,
             a team board, and a place to map the questions worth exploring.
           </p>
-          <div className="r-login-notes" aria-hidden="true">
-            <div>
-              What should
-              <br />
-              we explore?<span>Capture the question.</span>
-            </div>
-            <div>
-              Make it
-              <br />
-              testable.<span>Turn the idea into work.</span>
-            </div>
-            <div>
-              Learn.
-              <br />
-              Then iterate.<span>Keep the progress visible.</span>
-            </div>
+          <div className="r-login-constellation">
+            <IdeaOrbit />
+            <span className="r-login-caption">
+              A question. A connection. A next step.
+            </span>
           </div>
         </section>
         <section
+          key={mode}
           className="r-login-panel"
           aria-labelledby="research-login-title"
         >

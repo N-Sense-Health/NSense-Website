@@ -15,6 +15,9 @@ import {
   LayoutDashboard,
   LayoutGrid,
   Lightbulb,
+  Minus,
+  ArrowRight,
+  Sparkles,
   LogOut,
   Plus,
   Search,
@@ -35,7 +38,9 @@ import {
 import { useWorkspace } from "./useWorkspace";
 import ResearchLogin from "./ResearchLogin";
 import ItemEditor from "./ItemEditor";
+import IdeaOrbit from "./IdeaOrbit";
 import "./research.css";
+import "./studio.css";
 
 type View = "Overview" | "Task board" | "Ideas canvas" | "Projects" | "People";
 const navigation = [
@@ -73,6 +78,7 @@ export default function ResearchApp() {
   const [mine, setMine] = useState(false);
   const [includeArchived, setIncludeArchived] = useState(false);
   const [editing, setEditing] = useState<ResearchItem | null>(null);
+  const [canvasZoom, setCanvasZoom] = useState(1);
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
   const workspace = useWorkspace(
@@ -106,6 +112,10 @@ export default function ResearchApp() {
       setAuthReady(true);
     });
   }, []);
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, [view]);
 
   async function perform(action: () => Promise<void>, success: string) {
     setBusy(true);
@@ -161,8 +171,14 @@ export default function ResearchApp() {
     const item = ideas.find((idea) => idea.id === id);
     if (!item) return;
     const bounds = event.currentTarget.getBoundingClientRect();
-    const x = Math.max(12, Math.min(900, event.clientX - bounds.left - 100));
-    const y = Math.max(12, Math.min(1250, event.clientY - bounds.top - 20));
+    const x = Math.max(
+      12,
+      Math.min(900, (event.clientX - bounds.left) / canvasZoom - 100),
+    );
+    const y = Math.max(
+      12,
+      Math.min(1250, (event.clientY - bounds.top) / canvasZoom - 20),
+    );
     void perform(
       () => workspace.saveItem({ ...item, x, y }, item.version),
       "Idea position saved.",
@@ -405,12 +421,17 @@ export default function ResearchApp() {
             </button>
           </div>
         </header>
-        <main id="research-content" className="r-content" tabIndex={-1}>
+        <main
+          id="research-content"
+          className="r-content"
+          tabIndex={-1}
+          key={view}
+        >
           <div className="r-page-title">
             <div>
               <p className="r-eyebrow">NSENSE Research</p>
               <h1>
-                {view === "Overview" ? "Room to move things forward." : view}
+                {view === "Overview" ? "Your research, in motion." : view}
               </h1>
               <p>{viewDescription}</p>
             </div>
@@ -487,6 +508,45 @@ export default function ResearchApp() {
           )}
           {view === "Overview" && (
             <>
+              <section
+                className="r-studio-welcome"
+                aria-label="Research studio"
+              >
+                <div className="r-welcome-copy">
+                  <span className="r-studio-label">
+                    <span /> THE NSENSE WORKBENCH
+                  </span>
+                  <h2>
+                    A little curiosity.
+                    <br />A lot of <em>possibility.</em>
+                  </h2>
+                  <p>
+                    Connect the questions worth asking to the work that moves
+                    care forward.
+                  </p>
+                  <div className="r-welcome-actions">
+                    <button
+                      className="r-button r-primary"
+                      onClick={() => setView("Task board")}
+                    >
+                      Open task board <ArrowRight size={16} />
+                    </button>
+                    {editable && (
+                      <button
+                        className="r-welcome-capture"
+                        onClick={() => create("idea")}
+                      >
+                        <Plus size={16} /> Capture a thought
+                      </button>
+                    )}
+                  </div>
+                </div>
+                <IdeaOrbit
+                  onIdeas={() => setView("Ideas canvas")}
+                  onWork={() => setView("Task board")}
+                  onProjects={() => setView("Projects")}
+                />
+              </section>
               <div className="r-stats">
                 <article>
                   <span>Active projects</span>
@@ -521,6 +581,75 @@ export default function ResearchApp() {
                   />
                 </article>
               </div>
+              <section className="r-next-up" aria-label="Next up">
+                <div className="r-section-heading">
+                  <h2>
+                    <Sparkles size={17} /> Next up
+                  </h2>
+                  <span>Small steps. Real momentum.</span>
+                </div>
+                <div className="r-focus-list">
+                  {tasks
+                    .filter((task) => task.status !== "Done" && !task.archived)
+                    .sort((a, b) => {
+                      const rank = { High: 0, Medium: 1, Low: 2 };
+                      return (
+                        rank[a.priority] - rank[b.priority] ||
+                        (a.due || "9999").localeCompare(b.due || "9999") ||
+                        b.updatedAt - a.updatedAt
+                      );
+                    })
+                    .slice(0, 3)
+                    .map((task, index) => (
+                      <button
+                        key={task.id}
+                        className="r-focus-task"
+                        onClick={() => setEditing(task)}
+                      >
+                        <span className="r-focus-number">0{index + 1}</span>
+                        <span>
+                          <strong>{task.title}</strong>
+                          <small>
+                            {projects.find(
+                              (project) => project.id === task.projectId,
+                            )?.title || "Independent task"}
+                          </small>
+                        </span>
+                        <span
+                          className={
+                            "r-priority priority-" + task.priority.toLowerCase()
+                          }
+                        >
+                          {task.priority}
+                        </span>
+                        <ArrowUpRight size={18} />
+                      </button>
+                    ))}
+                  {!tasks.some(
+                    (task) => task.status !== "Done" && !task.archived,
+                  ) && (
+                    <div className="r-focus-empty">
+                      <span>↗</span>
+                      <p>
+                        A little room for your next move.
+                        <small>
+                          {editable
+                            ? "Create a task or turn an idea into one."
+                            : "New tasks will appear here as the team adds them."}
+                        </small>
+                      </p>
+                      {editable && (
+                        <button
+                          className="r-button r-secondary"
+                          onClick={() => create("task")}
+                        >
+                          Add a task <Plus size={16} />
+                        </button>
+                      )}
+                    </div>
+                  )}
+                </div>
+              </section>
               <div className="r-overview-grid">
                 <section>
                   <div className="r-section-heading">
@@ -702,69 +831,125 @@ export default function ResearchApp() {
                   Drag to arrange · Open a note to edit or make a task
                 </span>
               </div>
+              <div
+                className="r-canvas-tools"
+                role="group"
+                aria-label="Canvas zoom"
+              >
+                <span>
+                  <Grip size={15} /> A little space to think freely.
+                </span>
+                <div>
+                  <button
+                    className="r-icon-button"
+                    aria-label="Zoom out"
+                    disabled={canvasZoom <= 0.6}
+                    onClick={() =>
+                      setCanvasZoom((value) =>
+                        Math.max(0.6, +(value - 0.2).toFixed(1)),
+                      )
+                    }
+                  >
+                    <Minus size={16} />
+                  </button>
+                  <button
+                    className="r-zoom-reset"
+                    onClick={() => setCanvasZoom(1)}
+                    aria-label="Reset canvas zoom"
+                  >
+                    {Math.round(canvasZoom * 100)}%
+                  </button>
+                  <button
+                    className="r-icon-button"
+                    aria-label="Zoom in"
+                    disabled={canvasZoom >= 1.4}
+                    onClick={() =>
+                      setCanvasZoom((value) =>
+                        Math.min(1.4, +(value + 0.2).toFixed(1)),
+                      )
+                    }
+                  >
+                    <Plus size={16} />
+                  </button>
+                </div>
+              </div>
               <div className="r-canvas-scroll">
                 <div
-                  className="r-canvas"
-                  onDragOver={(event) => event.preventDefault()}
-                  onDrop={dropIdea}
+                  className="r-canvas-scale"
                   style={{
-                    height: Math.max(760, ...ideas.map((idea) => idea.y + 270)),
+                    width: 1200 * canvasZoom,
+                    height:
+                      Math.max(760, ...ideas.map((idea) => idea.y + 270)) *
+                      canvasZoom,
                   }}
                 >
-                  {ideas.map((idea) => (
-                    <article
-                      key={idea.id}
-                      className={"r-sticky note-" + idea.color}
-                      style={{ left: idea.x, top: idea.y }}
-                      draggable={editable && !busy}
-                      onDragStart={(event) =>
-                        event.dataTransfer.setData(
-                          "application/nsense-idea",
-                          idea.id,
-                        )
-                      }
-                    >
-                      <div className="r-sticky-top">
-                        <span>
-                          {projects.find(
-                            (project) => project.id === idea.projectId,
-                          )?.title || "Unassigned"}
-                        </span>
-                        <Grip size={16} aria-hidden="true" />
+                  <div
+                    className="r-canvas"
+                    onDragOver={(event) => event.preventDefault()}
+                    onDrop={dropIdea}
+                    style={{
+                      height: Math.max(
+                        760,
+                        ...ideas.map((idea) => idea.y + 270),
+                      ),
+                      transform: `scale(${canvasZoom})`,
+                    }}
+                  >
+                    {ideas.map((idea) => (
+                      <article
+                        key={idea.id}
+                        className={"r-sticky note-" + idea.color}
+                        style={{ left: idea.x, top: idea.y }}
+                        draggable={editable && !busy}
+                        onDragStart={(event) =>
+                          event.dataTransfer.setData(
+                            "application/nsense-idea",
+                            idea.id,
+                          )
+                        }
+                      >
+                        <div className="r-sticky-top">
+                          <span>
+                            {projects.find(
+                              (project) => project.id === idea.projectId,
+                            )?.title || "Unassigned"}
+                          </span>
+                          <Grip size={16} aria-hidden="true" />
+                        </div>
+                        <button onClick={() => setEditing(idea)}>
+                          {idea.title}
+                        </button>
+                        <p>{idea.description.slice(0, 180)}</p>
+                        <footer>
+                          <span>{formatDate(idea.updatedAt)}</span>
+                          <button
+                            className="r-icon-button"
+                            onClick={() => setEditing(idea)}
+                            aria-label={"Open idea " + idea.title}
+                          >
+                            <ArrowUpRight size={17} />
+                          </button>
+                        </footer>
+                      </article>
+                    ))}
+                    {!ideas.length && (
+                      <div className="r-canvas-empty">
+                        <Lightbulb size={32} />
+                        <h2>Start with a question.</h2>
+                        <p>
+                          Add an idea, move it around, and see where it leads.
+                        </p>
+                        {editable && (
+                          <button
+                            className="r-button r-primary"
+                            onClick={() => create("idea")}
+                          >
+                            Add your first idea
+                          </button>
+                        )}
                       </div>
-                      <button onClick={() => setEditing(idea)}>
-                        {idea.title}
-                      </button>
-                      <p>{idea.description.slice(0, 180)}</p>
-                      <footer>
-                        <span>{formatDate(idea.updatedAt)}</span>
-                        <button
-                          className="r-icon-button"
-                          onClick={() => setEditing(idea)}
-                          aria-label={"Open idea " + idea.title}
-                        >
-                          <ArrowUpRight size={17} />
-                        </button>
-                      </footer>
-                    </article>
-                  ))}
-                  {!ideas.length && (
-                    <div className="r-canvas-empty">
-                      <Lightbulb size={32} />
-                      <h2>Start with a question.</h2>
-                      <p>
-                        Add an idea, move it around, and see where it leads.
-                      </p>
-                      {editable && (
-                        <button
-                          className="r-button r-primary"
-                          onClick={() => create("idea")}
-                        >
-                          Add your first idea
-                        </button>
-                      )}
-                    </div>
-                  )}
+                    )}
+                  </div>
                 </div>
               </div>
             </>
